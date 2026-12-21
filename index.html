@@ -67,18 +67,18 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stro
 <header class="bar">
   <button class="logo" data-go="home" aria-label="Family Perks home"><span class="mk">i9</span><span><b>Family Perks</b><small>i9 Sports®</small></span></button>
   <button class="ib rp" id="refresh" aria-label="Refresh deals"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button>
-  <button class="ib rp" id="share" aria-label="Copy link to Family Perks"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button>
 </header>
 
 <div class="ptr" id="ptr" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></div>
 <main id="main">
 <!-- ============ HOME ============ -->
 <style>
+.hero .ctr{display:flex;width:max-content;margin:0 auto}
 .hero{margin:16px 16px 0;border-radius:26px;padding:22px 20px 18px}
 .hero .ring{position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 0 0 36px rgba(255,255,255,.03),0 0 0 36px rgba(255,255,255,.04)}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:99px}
 .eyebrow i{width:6px;height:6px;border-radius:50%;background:#ff5a4d;box-shadow:0 0 10px #ff5a4d}
-.hero h1{font:600 27px/1.12 var(--hd);letter-spacing:-.8px;margin:14px 0 18px;max-width:14ch}
+.hero h1{font:600 28px/1.12 var(--hd);letter-spacing:-.8px;margin:14px auto 18px;max-width:15ch;text-align:center}
 .hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .st{border-radius:14px;padding:10px 12px;text-align:left;color:#fff;display:grid}
 .st b{font:600 19px/1.2 var(--hd);letter-spacing:-.4px}
@@ -107,9 +107,9 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stro
   </div>
   <div class="hero pass brand t-day">
     <span class="ring"></span>
-    <span class="eyebrow glass"><i></i><span id="greet">2027 perks book</span></span>
+    <span class="eyebrow glass ctr"><i></i><span id="greet">Welcome</span></span>
     <span class="stars" aria-hidden="true"></span>
-    <h1>Local deals for i9 families</h1>
+    <h1>Local deals for<br>i9 families</h1>
     <div class="hstats">
       <button class="st glass rp" id="sDeals"><b id="hCount"></b><span>Deals <svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></button>
       <button class="st glass rp" id="sSave"><b id="hSave"></b><span>To save <svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></button>
@@ -652,7 +652,6 @@ $("aSave").addEventListener("click", () => { flip("saved",cur.id); syncSheet(); 
 $("aUsed").addEventListener("click", () => { flip("used",cur.id); syncSheet(); toast(has("used",cur.id)?"Marked as used":"Marked as unused"); });
 $("aShare").addEventListener("click", () => copy(location.href.split("#")[0]+"#"+cur.id, "Deal link copied"));
 $("dCodeBtn").addEventListener("click", () => copy(cur.code, "Code copied"));
-$("share").addEventListener("click", () => copy(location.href.split("#")[0], "Family Perks link copied"));
 
 function toast(m){ const t = $("toast"); t.hidden = true; void t.offsetWidth; t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(()=>t.hidden=true, 1700); }
 async function copy(t,m){ try { await navigator.clipboard.writeText(t); toast(m); } catch { toast("Couldn't copy here"); } }
@@ -704,7 +703,7 @@ function tod(){
   const [k, hi] = h>=5&&h<11 ? ["t-morning","Good morning"] : h>=11&&h<17 ? ["t-day","Good afternoon"] : h>=17&&h<20 ? ["t-evening","Good evening"] : ["t-night","Good evening"];
   const hero = document.querySelector(".hero");
   hero.classList.remove("t-morning","t-day","t-evening","t-night"); hero.classList.add(k);
-  $("greet").textContent = hi + " · 2027 perks book";
+  $("greet").textContent = hi;
 }
 tod(); setInterval(tod, 60000);
 

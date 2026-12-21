@@ -1,5 +1,5 @@
 /* i9 Family Perks service worker. Bump VERSION on each deploy. */
-const VERSION = "perks-2026-12-20-4";
+const VERSION = "perks-2026-12-20-5";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
