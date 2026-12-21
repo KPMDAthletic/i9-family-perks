@@ -89,7 +89,12 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stro
 .cat:active i{transform:scale(.92)}
 .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 12px;scrollbar-width:none;scroll-padding:0 20px}
 .rail::-webkit-scrollbar{display:none}
-.rail>*{scroll-snap-align:start;flex:0 0 80%;max-width:340px}
+.rail{gap:20px}
+.rail>*{scroll-snap-align:start;flex:0 0 100%;max-width:none}
+.dots{display:flex;justify-content:center;gap:6px;padding:2px 0 4px}
+.dots button{width:7px;height:7px;border-radius:4px;background:var(--line);transition:width .25s,background-color .25s;padding:0}
+.dots button[aria-current=true]{width:20px;background:var(--red)}
+.dots[hidden]{display:none}
 </style>
 <section id="v-home" class="view">
   <div class="inst" id="inst" hidden>
@@ -112,10 +117,12 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stro
   <div class="cats" id="cats"></div>
   <div class="hd2"><h2>Featured</h2><button class="more rp" data-go="explore">See all <svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="m9 6 6 6-6 6"/></svg></button></div>
   <div class="rail" id="rFeat"></div>
+  <div class="dots" id="rFeatDots"></div>
   <div class="hd2"><h2>Deal of the week</h2></div>
   <div class="sec" id="dotw"></div>
   <div class="hd2"><h2>New this month</h2></div>
   <div class="rail" id="rNew"></div>
+  <div class="dots" id="rNewDots"></div>
   <div class="hd2"><h2>Ending soon</h2></div>
   <div class="sec"><div class="list" id="lSoon"></div></div>
   <p class="sec samp">Sample businesses are shown alongside real offers while the book is being built.</p>
@@ -290,7 +297,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stro
   <button class="tab" data-go="home" aria-current="page"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Home</button>
   <button class="tab" data-go="explore"><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>Explore</button>
   <button class="tab" data-go="biz"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 9h16l-1.5-5h-13z"/><path d="M4 9v1a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0V9M5 12v8h14v-8M10 20v-5h4v5"/></svg></span>Businesses</button>
-  <button class="tab" data-go="wallet"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></svg></span>Wallet<span class="bd" id="badge" hidden></span></button>
+  <button class="tab" data-go="wallet"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></svg></span>Wallet</button>
   <button class="tab" data-go="partners"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg></span>Partners</button>
 </nav>
 
@@ -499,6 +506,17 @@ function home(){
   $("dotw").innerHTML = w ? card(w,true) : "";
   $("rNew").innerHTML = [...live].sort((a,b)=>pd(b.added)-pd(a.added)).slice(0,5).map(d=>card(d)).join("");
   $("lSoon").innerHTML = [...live].sort((a,b)=>left(a)-left(b)).slice(0,4).map(row).join("");
+  dots("rFeat"); dots("rNew");
+}
+function dots(id){
+  const rail = $(id), box = $(id+"Dots"), n = rail.children.length;
+  box.hidden = n < 2;
+  box.innerHTML = Array.from({length:n}, (_,i) => `<button aria-label="Show deal ${i+1} of ${n}" aria-current="${i===0}"></button>`).join("");
+  const step = () => rail.children[0] ? rail.children[0].offsetWidth + 20 : 1;
+  const sync = () => { const k = Math.round(rail.scrollLeft / step()); [...box.children].forEach((b,i) => b.setAttribute("aria-current", i===k)); };
+  if (!rail.dataset.bound) { rail.addEventListener("scroll", () => sync(), {passive:true}); rail.dataset.bound = 1; }
+  box.onclick = e => { const b = e.target.closest("button"); if (b) rail.scrollTo({left:[...box.children].indexOf(b)*step(), behavior:"smooth"}); };
+  rail.scrollLeft = 0; sync();
 }
 
 /* ---------- explore ---------- */
@@ -531,8 +549,6 @@ function wallet(){
   $("wS").setAttribute("aria-pressed", wTab==="saved"); $("wU").setAttribute("aria-pressed", wTab==="used");
   $("wCount").textContent = l.length ? `${l.length} ${wTab} on this phone` : "";
   $("wList").innerHTML = l.length ? `<div class="list">${l.map(row).join("")}</div>` : wTab==="saved" ? empty("No saved deals yet","Tap the heart on any deal to keep it here.") : empty("Nothing used yet","Deals you mark as used show up here.");
-  const n = live.filter(d=>has("saved",d.id)).length;
-  $("badge").hidden = !n; $("badge").textContent = n;
 }
 function renderAll(){ home(); explore(); bizList(); wallet(); }
 
