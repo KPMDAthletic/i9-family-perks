@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>i9 Sports Family Perks</title>
+<meta name="description" content="Local deals for i9 Sports families.">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="i9 Perks">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef3fa,#020309);--app:light-dark(#ffffff,#060814);--card:light-dark(#ffffff,#0c1022);--ink:light-dark(#121b5f,#eef0f8);--soft:light-dark(#66709a,#8a90a9);--line:light-dark(#e5eaf4,#1a1f35);--fill:light-dark(#f2f6fd,#121729);--red:#f62517;--sky:#4ab8ff;
+--p1:light-dark(#f7fbff,#17246a);--p2:light-dark(#e3eeff,#0b123a);--pt:light-dark(#121b5f,#ffffff);--gl:light-dark(rgba(255,255,255,.78),rgba(255,255,255,.1));--glb:light-dark(rgba(18,27,95,.09),rgba(255,255,255,.18));--grid:light-dark(rgba(18,27,95,.055),rgba(255,255,255,.06));--hd:Sora,Inter,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:10px}
+.app{height:100%;max-width:560px;margin:0 auto;background:var(--app);display:flex;flex-direction:column;position:relative}
+@media(min-width:600px){.app{box-shadow:0 0 0 1px var(--line)}}
+#main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:28px}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hd2{display:flex;justify-content:space-between;align-items:center;padding:26px 20px 12px}
+.hd2 h2{font:600 18px/1.2 var(--hd);letter-spacing:-.3px}
+.more{color:var(--red);font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center;gap:3px;padding:0 10px;margin-right:-10px;border-radius:10px}
+.sec{padding:0 20px}
+.samp{color:var(--soft);font-size:12.5px;padding-top:24px}
+.pwr{display:flex;align-items:center;justify-content:center;gap:8px;padding:20px 20px 4px;color:var(--soft);font-size:12px;font-weight:500}
+.pwr::before,.pwr::after{content:"";height:1px;flex:1;max-width:60px;background:var(--line)}
+.pwr b{font:700 12.5px var(--hd);letter-spacing:1.5px;color:var(--ink)}
+/* light "pass" surface */
+.pass{background:radial-gradient(70% 65% at 100% 0%,color-mix(in srgb,var(--c,#4ab8ff) 26%,transparent) 0,transparent 62%),radial-gradient(90% 80% at 0% 100%,rgba(74,184,255,.22) 0,transparent 65%),linear-gradient(155deg,var(--p1) 0%,var(--p2) 100%);color:var(--pt);position:relative;overflow:hidden}
+.pass::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(200deg,#000 10%,transparent 75%);-webkit-mask-image:linear-gradient(200deg,#000 10%,transparent 75%);pointer-events:none}
+.pass>*{position:relative}
+.glass{background:var(--gl);border:1px solid var(--glb);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.brand{background:radial-gradient(70% 70% at 100% 0%,rgba(140,210,255,.45) 0,transparent 60%),radial-gradient(90% 80% at 0% 100%,rgba(74,184,255,.55) 0,transparent 65%),linear-gradient(150deg,#3b7cff 0%,#2552d9 50%,#1b2d98 100%);color:#fff;--gl:rgba(255,255,255,.16);--glb:rgba(255,255,255,.26);--grid:rgba(255,255,255,.08)}
+/* interaction */
+.rp{position:relative;overflow:hidden;transition:transform .14s ease,box-shadow .2s ease,background-color .2s ease}
+.rp:active{transform:scale(.96)}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.16;transform:scale(0);animation:rip .55s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+@media (hover:hover){.rp:hover{box-shadow:0 6px 16px -8px rgba(18,27,95,.35)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<style>
+.bar{flex:none;background:var(--app);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;display:flex;align-items:center;gap:10px;z-index:5}
+.logo{display:flex;align-items:center;gap:11px;margin-right:auto;text-align:left}
+.mk{width:38px;height:38px;border-radius:11px;background:var(--red);color:#fff;display:grid;place-items:center;font-family:Anton,Impact,sans-serif;font-size:21px;letter-spacing:.5px;box-shadow:0 6px 16px -6px rgba(246,37,23,.7)}
+.logo b{display:block;font:600 16.5px/1.15 var(--hd);letter-spacing:-.2px}
+.logo small{display:block;color:var(--soft);font-size:12px;font-weight:500}
+.ib{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--fill)}
+.ib svg.i{width:20px;height:20px}
+</style>
+<header class="bar">
+  <button class="logo" data-go="home" aria-label="Family Perks home"><span class="mk">i9</span><span><b>Family Perks</b><small>i9 Sports®</small></span></button>
+  <button class="ib rp" id="share" aria-label="Copy link to Family Perks"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button>
+</header>
+
+<main id="main">
+<!-- ============ HOME ============ -->
+<style>
+.hero{margin:16px 16px 0;border-radius:26px;padding:22px 20px 18px}
+.hero .ring{position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 0 0 36px rgba(255,255,255,.03),0 0 0 36px rgba(255,255,255,.04)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:99px}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:#ff5a4d;box-shadow:0 0 10px #ff5a4d}
+.hero h1{font:600 27px/1.12 var(--hd);letter-spacing:-.8px;margin:14px 0 18px;max-width:14ch}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.st{border-radius:14px;padding:10px 12px;text-align:left;color:#fff;display:grid}
+.st b{font:600 19px/1.2 var(--hd);letter-spacing:-.4px}
+.st span{font-size:12px;opacity:.88;display:flex;align-items:center;justify-content:space-between}
+.st svg.i{width:13px;height:13px;opacity:.8}
+.cats{display:flex;gap:10px;overflow-x:auto;padding:2px 20px 6px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:0 0 72px;display:grid;justify-items:center;gap:8px;font-size:12.5px;font-weight:600;padding:6px 0;border-radius:16px}
+.cat i{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 11%,var(--card));border:1px solid color-mix(in srgb,var(--c) 22%,var(--line));color:var(--c);transition:transform .15s}
+.cat:active i{transform:scale(.92)}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 12px;scrollbar-width:none;scroll-padding:0 20px}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:start;flex:0 0 80%;max-width:340px}
+</style>
+<section id="v-home" class="view">
+  <div class="inst" id="inst" hidden>
+    <img src="icons/icon-192.png" alt="" width="44" height="44">
+    <div><b>Get the Family Perks app</b><span id="instTxt">Add it to your home screen so your saved deals stay put.</span></div>
+    <button class="ibtn rp" id="instGo">Install</button>
+    <button class="ix" id="instX" aria-label="Dismiss"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="hero pass brand">
+    <span class="ring"></span>
+    <span class="eyebrow glass"><i></i>2027 perks book</span>
+    <h1>Local deals for i9 families</h1>
+    <div class="hstats">
+      <button class="st glass rp" id="sDeals"><b id="hCount"></b><span>Deals <svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></button>
+      <button class="st glass rp" id="sSave"><b id="hSave"></b><span>To save <svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></button>
+      <button class="st glass rp" id="sAreas"><b id="hAreas"></b><span>Areas <svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></button>
+    </div>
+  </div>
+  <div class="hd2"><h2>Categories</h2></div>
+  <div class="cats" id="cats"></div>
+  <div class="hd2"><h2>Featured</h2><button class="more rp" data-go="explore">See all <svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="m9 6 6 6-6 6"/></svg></button></div>
+  <div class="rail" id="rFeat"></div>
+  <div class="hd2"><h2>Deal of the week</h2></div>
+  <div class="sec" id="dotw"></div>
+  <div class="hd2"><h2>New this month</h2></div>
+  <div class="rail" id="rNew"></div>
+  <div class="hd2"><h2>Ending soon</h2></div>
+  <div class="sec"><div class="list" id="lSoon"></div></div>
+  <p class="sec samp">Sample businesses are shown alongside real offers while the book is being built.</p>
+  <div class="pwr">Powered by <b>KPMD</b></div>
+</section>
+
+<!-- ============ EXPLORE ============ -->
+<style>
+.search{display:flex;align-items:center;gap:10px;margin:16px 16px 0;background:var(--fill);border:1px solid var(--line);border-radius:14px;padding:0 14px;color:var(--soft);transition:border-color .2s,box-shadow .2s}
+.search:focus-within{border-color:var(--sky);box-shadow:0 0 0 4px rgba(74,184,255,.18)}
+.search input{flex:1;border:0;background:transparent;font:16px Inter,sans-serif;color:var(--ink);min-height:48px;outline:none}
+.filt{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 16px 0}
+.sel{position:relative}
+.sel select{width:100%;appearance:none;-webkit-appearance:none;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;padding:0 32px 0 12px}
+.sel::after{content:"";position:absolute;right:14px;top:50%;width:6px;height:6px;border:solid var(--soft);border-width:0 1.6px 1.6px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-weight:500;font-size:14px}
+.chip svg.i{width:17px;height:17px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--app);border-color:var(--ink)}
+.count{padding:16px 20px 10px;color:var(--soft);font-size:13.5px;font-weight:500}
+.stack{display:grid;gap:14px;padding:0 16px}
+.empty{text-align:center;padding:52px 30px;color:var(--soft);font-size:14.5px}
+.empty .ei{width:64px;height:64px;border-radius:20px;background:var(--fill);display:grid;place-items:center;margin:0 auto 14px}
+.empty b{display:block;color:var(--ink);font:600 17px var(--hd);margin-bottom:4px}
+</style>
+<section id="v-explore" class="view" hidden>
+  <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search deals or businesses" aria-label="Search deals"></label>
+  <div class="filt">
+    <div class="sel"><select id="town" aria-label="Area"></select></div>
+    <div class="sel"><select id="sort" aria-label="Sort"><option value="feat">Featured</option><option value="val">Biggest savings</option><option value="end">Ending soon</option><option value="new">Newest</option><option value="az">A to Z</option></select></div>
+  </div>
+  <div class="chips" id="chips" role="toolbar" aria-label="Category"></div>
+  <div class="count" id="count"></div>
+  <div class="stack" id="list"></div>
+</section>
+
+<!-- ============ BUSINESSES ============ -->
+<style>
+.ptitle{padding:22px 20px 0;font:600 26px/1.1 var(--hd);letter-spacing:-.7px}
+.psub{padding:4px 20px 0;color:var(--soft);font-size:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--fill);border-radius:13px;padding:4px;margin:14px 16px 4px}
+.seg button{min-height:38px;border-radius:10px;font-weight:600;font-size:14.5px;color:var(--soft);transition:background-color .2s,color .2s}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(18,27,95,.12)}
+.grp{padding:18px 20px 8px;font:600 13px var(--hd);color:var(--soft);display:flex;justify-content:space-between}
+.brow{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;width:100%;text-align:left;border-bottom:1px solid var(--line)}
+.brow:last-child{border-bottom:0}
+.brow b{display:block;font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brow span.s{color:var(--soft);font-size:13px}
+.brow .r{display:grid;justify-items:end;gap:4px;font-size:12.5px;color:var(--soft);font-weight:500}
+.list{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.bl{margin:0 16px}
+</style>
+<section id="v-biz" class="view" hidden>
+  <h1 class="ptitle">Businesses</h1>
+  <p class="psub" id="bSub"></p>
+  <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="bq" type="search" placeholder="Search businesses" aria-label="Search businesses"></label>
+  <div class="seg" role="group" aria-label="Group businesses"><button id="bArea" aria-pressed="true">By area</button><button id="bAz" aria-pressed="false">A to Z</button></div>
+  <div id="bList"></div>
+</section>
+
+<!-- ============ WALLET ============ -->
+<section id="v-wallet" class="view" hidden>
+  <h1 class="ptitle">Wallet</h1>
+  <div class="seg" role="group" aria-label="Wallet view"><button id="wS" aria-pressed="true">Saved</button><button id="wU" aria-pressed="false">Used</button></div>
+  <div class="count" id="wCount"></div>
+  <div class="sec" id="wList"></div>
+</section>
+
+<!-- ============ PARTNERS ============ -->
+<style>
+.pt{margin:16px 16px 0;border-radius:26px;padding:24px}
+.pt h1{font:600 26px/1.12 var(--hd);letter-spacing:-.8px;margin-top:14px}
+.pt p{margin-top:10px;opacity:.9;max-width:34ch}
+.group{margin:16px 16px 0;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.rw{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:center;padding:16px;border-bottom:1px solid var(--line)}
+.rw:last-child{border-bottom:0}
+.rw i{width:40px;height:40px;border-radius:12px;background:var(--fill);display:grid;place-items:center;color:var(--red)}
+.rw b{display:block;font-weight:600}
+.rw span{color:var(--soft);font-size:14px}
+</style>
+<section id="v-partners" class="view" hidden>
+  <div class="pt pass brand"><span class="eyebrow glass"><i></i>For local businesses</span><h1>Reach thousands of local sports families</h1><p>Listing a deal in Family Perks is free.</p></div>
+  <div class="group">
+    <div class="rw"><i><svg class="i" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3z"/><path d="M14 4v12"/></svg></i><div><b>Featured in the app</b><span>Your offer, hours and links, all season long.</span></div></div>
+    <div class="rw"><i><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><div><b>Promoted by email</b><span>New partners get a spotlight in family emails.</span></div></div>
+    <div class="rw"><i><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><div><b>Easy to join</b><span>Tell your i9 Sports director your offer and we add it.</span></div></div>
+  </div>
+  <p class="sec samp">Offers are provided by each business and may change. One use per family unless noted.</p>
+  <div class="pwr">Powered by <b>KPMD</b></div>
+</section>
+</main>
+
+<style>
+.inst{margin:14px 16px 0;display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 10px 12px 12px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 26px -18px rgba(37,82,217,.5)}
+.inst[hidden]{display:none}
+.inst img{border-radius:11px;display:block}
+.inst b{display:block;font:600 14.5px/1.3 var(--hd)}
+.inst span{display:block;color:var(--soft);font-size:12.5px;line-height:1.35}
+.ibtn{min-height:38px;padding:0 14px;border-radius:11px;background:var(--red);color:#fff;font-weight:600;font-size:13.5px}
+.ix{width:32px;height:32px;display:grid;place-items:center;color:var(--soft);border-radius:9px}
+.ix svg.i{width:16px;height:16px}
+.howto{position:fixed;inset:0;z-index:40;background:rgba(18,27,95,.4);display:grid;align-items:end;justify-items:center}
+.howto[hidden]{display:none}
+.howto>div{background:var(--app);width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom,0px));display:grid;gap:14px;animation:up .3s cubic-bezier(.2,.8,.2,1)}
+.howto h2{font:600 20px var(--hd);letter-spacing:-.4px}
+.howto ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.howto li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.howto li i{width:32px;height:32px;border-radius:10px;background:var(--fill);display:grid;place-items:center;font-style:normal;font-weight:700;color:var(--red)}
+.howto .primary{border:0;width:100%}
+</style>
+<div class="howto" id="howto" hidden><div>
+  <h2>Add Family Perks to your home screen</h2>
+  <ol>
+    <li><i>1</i><span>Tap the <b>Share</b> button <svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px;vertical-align:-3px"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg> in Safari's toolbar.</span></li>
+    <li><i>2</i><span>Scroll down and tap <b>Add to Home Screen</b>.</span></li>
+    <li><i>3</i><span>Tap <b>Add</b>. The i9 Perks icon appears with your other apps.</span></li>
+  </ol>
+  <button class="primary rp" id="howtoX">Got it</button>
+</div></div>
+<!-- ============ CARDS ============ -->
+<style>
+.card{border-radius:22px;overflow:hidden;position:relative;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px rgba(18,27,95,.04),0 10px 26px -16px rgba(37,82,217,.35);transition:transform .18s ease,box-shadow .2s ease}
+.card:has(>[data-o]:active){transform:scale(.98)}
+@media (hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(18,27,95,.05),0 18px 34px -16px rgba(37,82,217,.45)}}
+.card.used{opacity:.5}
+.card>[data-o]{display:block;width:100%;text-align:left}
+.cv{height:140px;padding:14px 16px 16px;display:flex;flex-direction:column;justify-content:space-between}
+.wide .cv{height:164px}
+.ctop{display:flex;gap:6px;flex-wrap:wrap;padding-right:48px}
+.tg{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 9px;border-radius:8px}
+.tg .d{width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.cv b{font:700 38px/1 var(--hd);letter-spacing:-1.5px}
+.cv b em{font-style:normal;color:var(--red)}
+.cbd{padding:13px 16px 15px;display:grid;gap:2px}
+.cbd small{color:var(--soft);font-weight:500;font-size:13px}
+.cbd h3{font:600 16.5px/1.3 var(--hd);letter-spacing:-.3px}
+.mt{display:flex;gap:6px;align-items:center;color:var(--soft);font-size:13px;margin-top:6px;flex-wrap:wrap}
+.mt .dot{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.6}
+.mt .warn{color:#e0441d;font-weight:600}
+.hb{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;z-index:2;color:var(--pt);transition:transform .15s}
+.hb:active{transform:scale(.88)}
+.hb svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8}
+.hb[aria-pressed=true] svg{fill:var(--red);stroke:var(--red)}
+@keyframes pop{40%{transform:scale(1.25)}}
+.hb.pop{animation:pop .3s}
+.row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.row:last-child{border-bottom:0}
+.tile{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:var(--c)!important}
+.tile svg.i{width:21px;height:21px}
+.row b{display:block;font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row span{color:var(--soft);font-size:13px}
+.row .val{font:700 16px var(--hd);letter-spacing:-.4px;color:var(--ink)}
+.rp.row:active,.rp.brow:active{transform:none;background:var(--fill)}
+.open{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:light-dark(#e8f7ee,#0b2518);color:#0c9a50}
+.open::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.open.c{background:light-dark(#fdeceb,#2a0e0c);color:#d23414}
+</style>
+
+<!-- ============ TAB BAR (docked) ============ -->
+<style>
+.tabs{flex:none;z-index:20;background:var(--app);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px -14px rgba(18,27,95,.35)}
+.tab{display:grid;justify-items:center;gap:3px;min-height:56px;align-content:center;font-size:11px;font-weight:600;color:var(--soft);position:relative;border-radius:14px}
+.tab .ic{width:54px;height:30px;border-radius:15px;display:grid;place-items:center;transition:background-color .25s,transform .2s}
+.tab[aria-current=page]{color:var(--ink)}
+.tab[aria-current=page] .ic{background:rgba(246,37,23,.1);color:var(--red)}
+.tab:active .ic{transform:scale(.9)}
+.tab .bd[hidden]{display:none}
+.tab .bd{position:absolute;top:4px;left:calc(50% + 8px);min-width:17px;height:17px;border-radius:9px;background:var(--red);color:#fff;font-size:10.5px;font-weight:700;display:grid;place-items:center;padding:0 5px;box-shadow:0 0 0 2px var(--app)}
+</style>
+<nav class="tabs" aria-label="Sections">
+  <button class="tab" data-go="home" aria-current="page"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Home</button>
+  <button class="tab" data-go="explore"><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>Explore</button>
+  <button class="tab" data-go="biz"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 9h16l-1.5-5h-13z"/><path d="M4 9v1a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0V9M5 12v8h14v-8M10 20v-5h4v5"/></svg></span>Businesses</button>
+  <button class="tab" data-go="wallet"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></svg></span>Wallet<span class="bd" id="badge" hidden></span></button>
+  <button class="tab" data-go="partners"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg></span>Partners</button>
+</nav>
+
+<!-- ============ SHEETS ============ -->
+<style>
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:92%;border-radius:28px 28px 0 0;background:var(--app);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog[open]{animation:up .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+dialog::backdrop{background:rgba(18,27,95,.35);backdrop-filter:blur(4px)}
+.sh{padding:12px 20px 22px}
+.grab{width:38px;height:4px;border-radius:2px;background:var(--glb);margin:0 auto 16px}
+.sh .x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;z-index:2}
+.sh .x svg.i{width:18px;height:18px}
+.sh small{display:block;font-weight:500;opacity:.75;font-size:13.5px;margin-top:12px}
+.sh b{display:block;font:700 50px/1 var(--hd);letter-spacing:-2px;margin-top:6px}
+.sh .bn{font-size:30px;letter-spacing:-1px;line-height:1.1}
+.sh h2{font:600 18px/1.3 var(--hd);letter-spacing:-.3px;margin-top:8px}
+.sb{padding:16px 16px calc(22px + env(safe-area-inset-bottom,0px));display:grid;gap:12px}
+.code{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:12px}
+.live{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#0c9a50}
+@keyframes pl{50%{box-shadow:0 0 0 5px rgba(20,184,90,0)}}
+.pd{width:8px;height:8px;border-radius:50%;background:#14b85a;box-shadow:0 0 0 0 rgba(20,184,90,.55);animation:pl 1.4s infinite}
+.live time{margin-left:auto;color:var(--soft);font-weight:500;font-variant-numeric:tabular-nums}
+.cbox{border:1.5px dashed color-mix(in srgb,var(--sky) 45%,var(--line));border-radius:14px;padding:14px;text-align:center;background:var(--fill);width:100%;display:block;color:var(--ink)}
+.cbox small{display:block;color:var(--soft);font-size:12px;font-weight:500}
+.cbox strong{display:block;font:600 30px/1.2 var(--hd);letter-spacing:4px;margin-top:4px}
+.fine{color:var(--soft);font-size:13.5px}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.act{display:grid;justify-items:center;gap:5px;padding:12px 4px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:12.5px;font-weight:600}
+.act svg.i{width:20px;height:20px}
+.act[aria-pressed=true]{color:var(--red);border-color:color-mix(in srgb,var(--red) 35%,var(--line));background:color-mix(in srgb,var(--red) 6%,var(--card))}
+.act[aria-pressed=true] svg{fill:currentColor;fill-opacity:.18}
+.primary{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:16px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;font-size:15.5px;box-shadow:0 10px 24px -10px rgba(246,37,23,.8)}
+.bz{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.bzh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 16px 0}
+.bzh h3{font:600 17px/1.3 var(--hd);letter-spacing:-.3px}
+.bzh p{color:var(--soft);font-size:13.5px;margin-top:4px}
+.kv{margin:14px 16px 0;border-top:1px solid var(--line)}
+.kr{display:grid;grid-template-columns:20px 74px minmax(0,1fr) 16px;gap:10px;align-items:start;padding:12px 6px;margin:0 -6px;border-bottom:1px solid var(--line);font-size:14px;text-decoration:none;border-radius:10px}
+.kv>:last-child{border-bottom:0}
+a.kr{position:relative;overflow:hidden}
+a.kr:active{background:var(--fill)}
+.kr svg.i{width:18px;height:18px;color:var(--soft);margin-top:1px}
+.kr .k{color:var(--soft);font-weight:500}
+.kr .v{text-align:right;font-weight:500}
+a.kr .v{color:#2552d9;font-weight:600}
+.kr .go{width:16px;height:16px;margin-top:3px;color:var(--soft)}
+.hgrid{display:grid;grid-template-columns:auto auto;justify-content:end;gap:3px 14px;font-variant-numeric:tabular-nums}
+.hgrid span:nth-child(odd){color:var(--soft);text-align:left}
+.hgrid .t{color:var(--ink)!important;font-weight:700}
+.dir{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:4px 16px 0}
+.dir a,.lnk a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border-radius:12px;background:var(--fill);color:var(--ink);font-weight:600;font-size:13.5px;text-decoration:none}
+.dir svg.i,.lnk svg.i{width:17px;height:17px}
+.lnk{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px;padding:8px 16px 16px}
+.lnk a{flex-direction:column;gap:4px;min-height:60px;font-size:12px}
+.sl{font:600 15px var(--hd);padding:4px 4px 0}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--app);padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;z-index:30;white-space:nowrap;animation:tin .2s ease}
+@keyframes tin{from{opacity:0;transform:translate(-50%,8px)}}
+</style>
+<dialog id="dlg" aria-labelledby="dT">
+  <div class="sh pass" id="dTop"><div class="grab"></div><button class="x glass rp" id="dX" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="tg glass" id="dCat"></span><small id="dBiz"></small><b id="dOff"></b><h2 id="dT"></h2></div>
+  <div class="sb">
+    <div class="code">
+      <div class="live"><span class="pd"></span>Valid i9 family coupon<time id="clock"></time></div>
+      <button class="cbox rp" id="dCodeBtn" aria-label="Copy code"><small>Show this code at checkout · tap to copy</small><strong id="dCode"></strong></button>
+      <p class="fine" id="dFine"></p>
+    </div>
+    <div class="acts">
+      <button class="act rp" id="aSave" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.3 5 6.8 5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.5 0 5.6 3.6 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg><span>Save</span></button>
+      <button class="act rp" id="aUsed" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Mark used</span></button>
+      <button class="act rp" id="aShare"><svg class="i" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span>Copy link</span></button>
+    </div>
+    <div class="bz" id="dInfo"></div>
+    <a class="primary rp" id="dLink" href="#"></a>
+  </div>
+</dialog>
+<dialog id="bdlg" aria-labelledby="bT">
+  <div class="sh pass" id="bTop"><div class="grab"></div><button class="x glass rp" id="bX" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="tg glass" id="bCat"></span><small id="bTown"></small><b class="bn" id="bT"></b></div>
+  <div class="sb">
+    <div class="bz" id="bInfo"></div>
+    <div class="sl" id="bDealsT"></div>
+    <div class="list" id="bDeals"></div>
+  </div>
+</dialog>
+<div class="toast" id="toast" hidden></div>
+</div>
+
+<script>
+{
+/* ================= EDIT DEALS HERE =================
+   One line per deal. Entries using example.com are SAMPLES.
+   cat: Sports, Food, Fun, Health, Services, Shopping
+   added / ends: YYYY-MM-DD   feat: featured   week: deal of the week   cta: button text
+   address: street address for directions (blank = search business name + town)
+   about, phone, order, instagram, facebook, tiktok: business info (optional)
+   hours: Sun..Sat, 24h "open-close" like "11-22" or "11:30-21", "" = closed */
+const DEALS = [
+  {id:"sm-pizza-cafe", biz:"Stone Mountain Pizza Cafe", cat:"Food", off:"$10 OFF", value:10, title:"Your dine-in or carryout order", fine:"$10 off your order. Show this screen to your server or at pickup. One per family per visit. Not valid with other offers.", code:"I9PIZZA10", town:"Stone Mountain", address:"5370 Stone Mountain Hwy, Unit 1030, Stone Mountain, GA 30087", added:"2026-12-20", ends:"2027-06-30", url:"https://www.pizzacafe.com/", feat:true,
+   about:"Local family restaurant serving Neapolitan-style pizza, with carryout and a full bar.", phone:"(770) 413-6717", hours:["12-22","11-22","11-22","11-22","11-22","11-22","12-22"], order:"https://order.toasttab.com/online/stonemountainpizzacafe", facebook:"https://www.facebook.com/Pizza-Cafe-34640880336/"},
+  {id:"i9-376-league", biz:"i9 Sports Stone Mountain", cat:"Sports", off:"$20 OFF", value:20, title:"Any league registration", fine:"$20 off one season league registration for flag football, soccer, basketball and more in Stone Mountain, Lithonia and Decatur. Enter the code when you register online. One per child.", code:"I9FAM20", town:"Stone Mountain", added:"2026-12-20", ends:"2027-03-31", url:"https://www.i9sports.com/franchises/stone-mountain-ga/376", cta:"Register now", feat:true, week:true},
+  {id:"slice-pizza", biz:"Slice & Dice Pizza Co.", cat:"Food", off:"20% OFF", value:8, title:"Family pizza night", fine:"20% off any large pizza. Dine-in or carryout. Not valid with other offers.", code:"I9PIZZA", town:"Peachtree City", added:"2026-12-01", ends:"2027-06-30", url:"https://example.com", feat:true},
+  {id:"scoops", biz:"Scoops Ice Cream Bar", cat:"Food", off:"BOGO", value:5, title:"Post-game cones", fine:"Buy one cone, get one free on game days. Wear your i9 jersey.", code:"I9SCOOP", town:"Fayetteville", added:"2026-11-15", ends:"2027-01-15", url:"https://example.com"},
+  {id:"burger-barn", biz:"Backyard Burger Barn", cat:"Food", off:"FREE", value:7, title:"Kids eat free Tuesdays", fine:"One free kids meal with each adult entrée, Tuesdays only.", code:"I9BURGER", town:"Newnan", added:"2026-10-01", ends:"2027-12-31", url:"https://example.com"},
+  {id:"bounce-zone", biz:"Bounce Zone Trampoline Park", cat:"Fun", off:"$5 OFF", value:20, title:"Open jump passes", fine:"$5 off each 90-minute jump pass, up to 4 per visit.", code:"I9JUMP", town:"Douglasville", added:"2026-12-10", ends:"2027-08-31", url:"https://example.com", feat:true},
+  {id:"lakeside-golf", biz:"Lakeside Mini Golf", cat:"Fun", off:"25% OFF", value:12, title:"A family round", fine:"25% off a round for up to 5 players. Weekends included.", code:"I9GOLF", town:"Peachtree City", added:"2026-09-20", ends:"2027-09-30", url:"https://example.com"},
+  {id:"kids-dental", biz:"Coweta Kids Dental", cat:"Health", off:"FREE", value:40, title:"Sports mouth guard fitting", fine:"Free mouth guard fitting with any new patient exam.", code:"I9SMILE", town:"Newnan", added:"2026-08-01", ends:"2027-12-31", url:"https://example.com"},
+  {id:"peak-pt", biz:"Peak Physical Therapy", cat:"Health", off:"FREE", value:60, title:"Sports injury screen", fine:"Free 20-minute sports injury screening for players and parents.", code:"I9PEAK", town:"Fayetteville", added:"2026-12-05", ends:"2027-12-31", url:"https://example.com", feat:true},
+  {id:"fresh-cuts", biz:"Fresh Cuts Barbershop", cat:"Services", off:"$5 OFF", value:5, title:"Kids haircuts", fine:"$5 off any kids haircut, Monday to Thursday.", code:"I9CUTS", town:"Tyrone", added:"2026-11-01", ends:"2027-07-31", url:"https://example.com"},
+  {id:"sparkle-wash", biz:"Sparkle Auto Wash", cat:"Services", off:"50% OFF", value:12, title:"Your first full wash", fine:"Half off your first full-service wash. One per vehicle.", code:"I9WASH", town:"Douglasville", added:"2026-12-12", ends:"2027-01-10", url:"https://example.com"},
+  {id:"hometown-gear", biz:"Hometown Sporting Goods", cat:"Shopping", off:"15% OFF", value:15, title:"Cleats and gear", fine:"15% off cleats, gloves, shin guards and balls. Excludes sale items.", code:"I9GEAR", town:"Newnan", added:"2026-10-15", ends:"2027-10-31", url:"https://example.com", feat:true},
+  {id:"little-threads", biz:"Little Threads Boutique", cat:"Shopping", off:"10% OFF", value:6, title:"Your in-store order", fine:"10% off in-store purchases of $30 or more.", code:"I9THREADS", town:"Fayetteville", added:"2026-07-01", ends:"2027-06-30", url:"https://example.com"},
+  {id:"bright-path", biz:"Bright Path Tutoring", cat:"Services", off:"FREE", value:45, title:"First tutoring session", fine:"First one-hour tutoring session free for new students.", code:"I9LEARN", town:"Peachtree City", added:"2026-12-15", ends:"2027-05-31", url:"https://example.com"}
+];
+const COLORS = {Sports:"#f62517", Food:"#ff6b3d", Fun:"#2d9cf0", Health:"#14b38a", Services:"#5b6ff0", Shopping:"#f0951f"};
+/* =============== END EDIT =============== */
+
+const ICONS = {
+  All:'<path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3z"/><path d="M14 4v12"/>',
+  Sports:'<circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 4.5h-5L8 10z"/><path d="M12 3v4M16 10l4.5-1.5M14.5 14.5l2.5 4M9.5 14.5 7 18.5M8 10 3.5 8.5"/>',
+  Food:'<path d="M7 2v9a3 3 0 0 1-3 3M7 11a3 3 0 0 0 3 3M4 2v6M10 2v6M7 14v8M17 2c-2.5 1.5-3 5-3 8h3v12"/>',
+  Fun:'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M15 11.5h.01M18 14h.01"/>',
+  Health:'<path d="M20.8 5.6a5 5 0 0 0-7.6.5L12 7.6l-1.2-1.5a5 5 0 0 0-7.6 6.3L12 21l8.8-8.6a5 5 0 0 0 0-6.8z"/><path d="M7 12h3l1.5-3 2 6 1.5-3h2"/>',
+  Services:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>',
+  Shopping:'<path d="M5 7h14l-1 14H6z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/>',
+  heart:'<path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.3 5 6.8 5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.5 0 5.6 3.6 4.3 6.8C19.5 16.4 12 21 12 21z"/>',
+  pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+  nav:'<path d="m3 11 18-8-8 18-2-8z"/>',
+  web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  order:'<path d="M5 7h14l-1 14H6z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/>',
+  instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
+  facebook:'<path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/>',
+  tiktok:'<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3a5 5 0 0 0 5 5"/>',
+  arrow:'<path d="M7 17 17 7M8 7h9v9"/>',
+  chev:'<path d="m9 6 6 6-6 6"/>'
+};
+const ico = (k,cls="i") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]||ICONS.All}</svg>`;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pd = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y,m-1,d); };
+const fmt = s => pd(s).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+const t0 = new Date(), today = new Date(t0.getFullYear(),t0.getMonth(),t0.getDate());
+const left = d => Math.round((pd(d.ends)-today)/864e5);
+const isNew = d => (today-pd(d.added))/864e5 <= 30;
+const live = DEALS.filter(d => left(d) >= 0);
+const cats = Object.keys(COLORS).filter(c => live.some(d=>d.cat===c));
+const col = d => COLORS[d.cat] || "#f62517";
+const https = u => typeof u === "string" && /^https:\/\//.test(u);
+const slug = s => "biz-" + s.toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+
+/* businesses, built from deals */
+const BIZ = Object.values(live.reduce((m,d) => { (m[d.biz] ||= {name:d.biz, id:slug(d.biz), cat:d.cat, town:d.town, deals:[]}).deals.push(d); return m; }, {}))
+  .map(b => ({...b, src: b.deals.find(x=>x.hours||x.phone||x.address) || b.deals[0]}));
+
+let st = {saved:[], used:[]};
+try { st = Object.assign(st, JSON.parse(localStorage.getItem("i9perks")||"{}")); } catch {}
+const save = () => { try { localStorage.setItem("i9perks", JSON.stringify(st)); } catch {} };
+try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch {}
+const has = (k,id) => st[k].includes(id);
+const flip = (k,id) => { st[k] = has(k,id) ? st[k].filter(x=>x!==id) : [...st[k],id]; save(); };
+
+let cat = "All", wTab = "saved", bMode = "area", cur = null, timer;
+
+/* ---------- hours ---------- */
+const DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const toH = x => { const [h,m] = x.split(":").map(Number); return h + (m||0)/60; };
+const clk = h => { const H = Math.floor(h)%24, M = Math.round((h-Math.floor(h))*60); return (H%12||12) + (M?":"+String(M).padStart(2,"0"):"") + " " + (H<12?"am":"pm"); };
+const span = v => { if(!v) return "Closed"; const [a,b] = v.split("-").map(toH); return clk(a)+" – "+clk(b); };
+function openNow(h){
+  const n = new Date(), v = h[n.getDay()]; if(!v) return false;
+  const [a,b] = v.split("-").map(toH), t = n.getHours()+n.getMinutes()/60;
+  return b > a ? t>=a && t<b : t>=a || t<b;
+}
+const pill = d => d && d.hours ? `<span class="open${openNow(d.hours)?"":" c"}">${openNow(d.hours)?"Open":"Closed"}</span>` : "";
+function groups(h){
+  const order = [1,2,3,4,5,6,0], out = [];
+  for (const i of order){ const last = out[out.length-1]; if (last && last.v===h[i]) last.to=i; else out.push({from:i,to:i,v:h[i]}); }
+  const x = order.indexOf(new Date().getDay());
+  return out.map(g => { const on = x>=order.indexOf(g.from) && x<=order.indexOf(g.to);
+    return `<span class="${on?"t":""}">${DAYS[g.from]}${g.to!==g.from?"–"+DAYS[g.to]:""}</span><span class="${on?"t":""}">${esc(span(g.v))}</span>`; }).join("");
+}
+
+/* ---------- pieces ---------- */
+const hb = d => `<button class="hb glass" data-h="${esc(d.id)}" aria-pressed="${has("saved",d.id)}" aria-label="Save ${esc(d.biz)} deal"><svg viewBox="0 0 24 24">${ICONS.heart}</svg></button>`;
+const meta = d => { const l = left(d); return `<div class="mt"><span>${esc(d.town)}</span><span class="dot"></span>${l<=30?`<span class="warn">${l===0?"Ends today":l+" days left"}</span>`:`<span>Ends ${esc(fmt(d.ends))}</span>`}</div>`; };
+const card = (d,wide) => `<div class="card${wide?" wide":""}${has("used",d.id)?" used":""}" style="--c:${col(d)}">
+  ${hb(d)}
+  <button class="rp" data-o="${esc(d.id)}" aria-label="${esc(d.off+", "+d.title+", "+d.biz)}">
+    <div class="cv pass"><div class="ctop"><span class="tg glass"><span class="d"></span>${esc(d.cat)}</span>${d.feat?'<span class="tg glass">Featured</span>':''}${isNew(d)?'<span class="tg glass">New</span>':''}${has("used",d.id)?'<span class="tg glass">Used</span>':''}</div><b>${esc(d.off)}</b></div>
+    <div class="cbd"><small>${esc(d.biz)}</small><h3>${esc(d.title)}</h3>${meta(d)}</div>
+  </button></div>`;
+const row = d => `<button class="row rp" data-o="${esc(d.id)}" style="--c:${col(d)}"><span class="tile pass">${ico(d.cat)}</span><span><b>${esc(d.title)}</b><span>${esc(d.biz)} · ${left(d)} days left</span></span><span class="val">${esc(d.off)}</span></button>`;
+const empty = (t,s) => `<div class="empty"><div class="ei">${ico("heart")}</div><b>${t}</b>${s}</div>`;
+const brow = b => `<button class="brow rp" data-b="${esc(b.id)}" style="--c:${COLORS[b.cat]||"#f62517"}"><span class="tile pass">${ico(b.cat)}</span><span><b>${esc(b.name)}</b><span class="s">${esc(b.cat)} · ${esc(b.town)}</span></span><span class="r">${pill(b.src)}<span>${b.deals.length} ${b.deals.length===1?"deal":"deals"} ›</span></span></button>`;
+
+/* ---------- home ---------- */
+function home(){
+  $("hCount").textContent = live.length;
+  $("hSave").textContent = "$" + live.reduce((a,d)=>a+(d.value||0),0) + "+";
+  $("hAreas").textContent = new Set(live.map(d=>d.town)).size;
+  $("cats").innerHTML = cats.map(c => `<button class="cat" data-cat="${esc(c)}" style="--c:${COLORS[c]}"><i>${ico(c)}</i>${esc(c)}</button>`).join("");
+  const w = live.find(d=>d.week) || live[0];
+  $("rFeat").innerHTML = live.filter(d=>d.feat && d!==w).map(d=>card(d)).join("");
+  $("dotw").innerHTML = w ? card(w,true) : "";
+  $("rNew").innerHTML = [...live].sort((a,b)=>pd(b.added)-pd(a.added)).slice(0,5).map(d=>card(d)).join("");
+  $("lSoon").innerHTML = [...live].sort((a,b)=>left(a)-left(b)).slice(0,4).map(row).join("");
+}
+
+/* ---------- explore ---------- */
+const towns = ["All areas", ...[...new Set(live.map(d=>d.town))].sort()];
+$("town").innerHTML = towns.map(t=>`<option>${esc(t)}</option>`).join("");
+function explore(){
+  $("chips").innerHTML = ["All", ...cats].map(c => `<button class="chip rp" data-c="${esc(c)}" aria-pressed="${c===cat}">${ico(c)}${c==="All"?"All deals":esc(c)}</button>`).join("");
+  const q = $("q").value.trim().toLowerCase(), t = $("town").value, s = $("sort").value;
+  const by = {feat:(a,b)=>(!!b.feat-!!a.feat)||(left(a)-left(b)), val:(a,b)=>(b.value||0)-(a.value||0), end:(a,b)=>left(a)-left(b), new:(a,b)=>pd(b.added)-pd(a.added), az:(a,b)=>a.biz.localeCompare(b.biz)};
+  const l = live.filter(d => (cat==="All"||d.cat===cat) && (t==="All areas"||d.town===t) && (!q||[d.biz,d.title,d.fine,d.town,d.cat].join(" ").toLowerCase().includes(q))).sort(by[s]);
+  $("count").textContent = `${l.length} ${l.length===1?"offer":"offers"}`;
+  $("list").innerHTML = l.length ? l.map(d=>card(d)).join("") : empty("No deals found","Try another category or area.");
+}
+
+/* ---------- businesses ---------- */
+function bizList(){
+  const q = $("bq").value.trim().toLowerCase();
+  const l = BIZ.filter(b => !q || [b.name,b.cat,b.town].join(" ").toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
+  $("bSub").textContent = `${BIZ.length} local partners across ${new Set(BIZ.map(b=>b.town)).size} areas`;
+  $("bArea").setAttribute("aria-pressed", bMode==="area"); $("bAz").setAttribute("aria-pressed", bMode==="az");
+  if (!l.length) { $("bList").innerHTML = empty("No businesses found","Try another search."); return; }
+  if (bMode === "az") { $("bList").innerHTML = `<div class="grp"><span>All businesses</span><span>${l.length}</span></div><div class="list bl">${l.map(brow).join("")}</div>`; return; }
+  const by = {}; l.forEach(b => (by[b.town] ||= []).push(b));
+  $("bList").innerHTML = Object.keys(by).sort().map(t => `<div class="grp"><span>${esc(t)}</span><span>${by[t].length}</span></div><div class="list bl">${by[t].map(brow).join("")}</div>`).join("");
+}
+
+/* ---------- wallet ---------- */
+function wallet(){
+  const l = live.filter(d => has(wTab,d.id));
+  $("wS").setAttribute("aria-pressed", wTab==="saved"); $("wU").setAttribute("aria-pressed", wTab==="used");
+  $("wCount").textContent = l.length ? `${l.length} ${wTab} on this phone` : "";
+  $("wList").innerHTML = l.length ? `<div class="list">${l.map(row).join("")}</div>` : wTab==="saved" ? empty("No saved deals yet","Tap the heart on any deal to keep it here.") : empty("Nothing used yet","Deals you mark as used show up here.");
+  const n = live.filter(d=>has("saved",d.id)).length;
+  $("badge").hidden = !n; $("badge").textContent = n;
+}
+function renderAll(){ home(); explore(); bizList(); wallet(); }
+
+/* ---------- navigation ---------- */
+const VIEWS = ["home","explore","biz","wallet","partners"];
+const HASH = {biz:"businesses"};
+function go(v, push=true){
+  if (!VIEWS.includes(v)) v = "home";
+  VIEWS.forEach(x => $("v-"+x).hidden = x !== v);
+  document.querySelectorAll(".tab").forEach(b => b.dataset.go===v ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
+  if (push) history.replaceState(null,"", v==="home" ? location.pathname+location.search : "#"+(HASH[v]||v));
+  $("main").scrollTop = 0;
+}
+
+/* ---------- business info card ---------- */
+function info(d, withValid, noName){
+  const dest = d.address || `${d.biz}, ${d.town}, GA`;
+  const gmap = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(dest);
+  const tel = d.phone ? "tel:" + d.phone.replace(/[^0-9+]/g,"") : "";
+  const kr = (k,label,val,href) => href
+    ? `<a class="kr rp" href="${esc(href)}">${ico(k)}<span class="k">${label}</span><span class="v">${val}</span>${ico("chev","i go")}</a>`
+    : `<div class="kr">${ico(k)}<span class="k">${label}</span><span class="v">${val}</span><span></span></div>`;
+  const rows = kr("pin","Address", esc(d.address || `${d.town}, GA`), gmap) +
+    (d.hours ? kr("clock","Hours", `<span class="hgrid">${groups(d.hours)}</span>`) : "") +
+    (d.phone ? kr("phone","Phone", esc(d.phone), tel) : "") +
+    (https(d.url) ? kr("web","Website", esc(d.url.replace(/^https:\/\/(www\.)?/,"").replace(/\/.*$/,"")), d.url) : "") +
+    (withValid ? kr("All","Valid until", esc(fmt(d.ends))) : "");
+  const links = [
+    https(d.order) && [d.order,"order","Order"], tel && [tel,"phone","Call"],
+    https(d.instagram) && [d.instagram,"instagram","Instagram"], https(d.facebook) && [d.facebook,"facebook","Facebook"], https(d.tiktok) && [d.tiktok,"tiktok","TikTok"]
+  ].filter(Boolean);
+  return `<div class="bzh"><div>${noName?"":`<h3>${esc(d.biz)}</h3>`}${d.about?`<p style="${noName?"margin:0":""}">${esc(d.about)}</p>`:""}${noName&&!d.about?`<p style="margin:0">${esc(d.cat)} in ${esc(d.town)}</p>`:""}</div>${pill(d)}</div>
+    <div class="kv">${rows}</div>
+    <div class="dir"><a class="rp" href="https://maps.apple.com/?daddr=${encodeURIComponent(dest)}">${ico("nav")}Apple Maps</a><a class="rp" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}">${ico("nav")}Google Maps</a></div>
+    ${links.length?`<div class="lnk" style="--n:${Math.min(links.length,4)}">${links.map(([h,k,l])=>`<a class="rp" href="${esc(h)}">${ico(k)}${l}</a>`).join("")}</div>`:'<div style="height:16px"></div>'}`;
+}
+
+/* ---------- deal sheet ---------- */
+const tick = () => $("clock").textContent = new Date().toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit",second:"2-digit"});
+function syncSheet(){
+  $("aSave").setAttribute("aria-pressed", has("saved",cur.id)); $("aSave").querySelector("span").textContent = has("saved",cur.id) ? "Saved" : "Save";
+  $("aUsed").setAttribute("aria-pressed", has("used",cur.id)); $("aUsed").querySelector("span").textContent = has("used",cur.id) ? "Used" : "Mark used";
+}
+function openDeal(id){
+  const d = DEALS.find(x=>x.id===id); if (!d) return; cur = d;
+  if ($("bdlg").open) $("bdlg").close();
+  const b = BIZ.find(x=>x.name===d.biz), src = {...(b ? b.src : {}), ...d};
+  $("dTop").style.setProperty("--c", col(d));
+  $("dCat").innerHTML = `<span class="d"></span>${esc(d.cat)}`;
+  $("dBiz").textContent = d.biz; $("dOff").textContent = d.off; $("dT").textContent = d.title;
+  $("dCode").textContent = d.code; $("dFine").textContent = d.fine;
+  $("dInfo").innerHTML = info(src, true);
+  $("dLink").href = https(d.url) ? d.url : "#";
+  $("dLink").innerHTML = esc(d.cta || "Visit business") + ico("arrow");
+  syncSheet(); tick(); clearInterval(timer); timer = setInterval(tick,1000);
+  if (!$("dlg").open) $("dlg").showModal();
+  $("dlg").scrollTop = 0;
+}
+function openBiz(id){
+  const b = BIZ.find(x=>x.id===id); if (!b) return;
+  $("bTop").style.setProperty("--c", COLORS[b.cat]||"#f62517");
+  $("bCat").innerHTML = `<span class="d"></span>${esc(b.cat)}`;
+  $("bTown").textContent = b.town; $("bT").textContent = b.name;
+  $("bInfo").innerHTML = info(b.src, false, true);
+  $("bDealsT").textContent = b.deals.length === 1 ? "1 deal for i9 families" : `${b.deals.length} deals for i9 families`;
+  $("bDeals").innerHTML = b.deals.map(row).join("");
+  if (!$("bdlg").open) $("bdlg").showModal();
+  $("bdlg").scrollTop = 0;
+}
+$("dlg").addEventListener("close", () => { clearInterval(timer); renderAll(); });
+for (const [d,x] of [["dlg","dX"],["bdlg","bX"]]) {
+  $(x).addEventListener("click", () => $(d).close());
+  $(d).addEventListener("click", e => { if (e.target === $(d)) $(d).close(); });
+}
+$("aSave").addEventListener("click", () => { flip("saved",cur.id); syncSheet(); toast(has("saved",cur.id)?"Saved to wallet":"Removed from wallet"); });
+$("aUsed").addEventListener("click", () => { flip("used",cur.id); syncSheet(); toast(has("used",cur.id)?"Marked as used":"Marked as unused"); });
+$("aShare").addEventListener("click", () => copy(location.href.split("#")[0]+"#"+cur.id, "Deal link copied"));
+$("dCodeBtn").addEventListener("click", () => copy(cur.code, "Code copied"));
+$("share").addEventListener("click", () => copy(location.href.split("#")[0], "Family Perks link copied"));
+
+function toast(m){ const t = $("toast"); t.hidden = true; void t.offsetWidth; t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(()=>t.hidden=true, 1700); }
+async function copy(t,m){ try { await navigator.clipboard.writeText(t); toast(m); } catch { toast("Couldn't copy here"); } }
+
+/* ---------- ripple ---------- */
+document.addEventListener("pointerdown", e => {
+  const t = e.target.closest(".rp"); if (!t) return;
+  const r = t.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2, sp = document.createElement("span");
+  sp.className = "rip"; sp.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;
+  t.appendChild(sp); setTimeout(() => sp.remove(), 600);
+  try { navigator.vibrate && navigator.vibrate(6); } catch {}
+});
+
+/* ---------- events ---------- */
+document.addEventListener("click", e => {
+  const h = e.target.closest("[data-h]");
+  if (h) { flip("saved",h.dataset.h); const on = has("saved",h.dataset.h);
+    document.querySelectorAll(`[data-h="${CSS.escape(h.dataset.h)}"]`).forEach(b=>{ b.setAttribute("aria-pressed",on); b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); });
+    wallet(); toast(on?"Saved to wallet":"Removed from wallet"); return; }
+  const o = e.target.closest("[data-o]"); if (o) { openDeal(o.dataset.o); return; }
+  const b = e.target.closest("[data-b]"); if (b) { openBiz(b.dataset.b); return; }
+  const g = e.target.closest("[data-go]"); if (g) { go(g.dataset.go); return; }
+  const k = e.target.closest("[data-cat]"); if (k) { cat = k.dataset.cat; explore(); go("explore"); return; }
+  const c = e.target.closest(".chip"); if (c) { cat = c.dataset.c; explore(); }
+});
+$("sDeals").addEventListener("click", () => { cat = "All"; $("sort").value = "feat"; $("town").value = "All areas"; explore(); go("explore"); });
+$("sSave").addEventListener("click", () => { cat = "All"; $("sort").value = "val"; explore(); go("explore"); toast("Sorted by biggest savings"); });
+$("sAreas").addEventListener("click", () => { bMode = "area"; bizList(); go("biz"); });
+$("q").addEventListener("input", explore); $("town").addEventListener("change", explore); $("sort").addEventListener("change", explore);
+$("bq").addEventListener("input", bizList);
+$("bArea").addEventListener("click", () => { bMode="area"; bizList(); }); $("bAz").addEventListener("click", () => { bMode="az"; bizList(); });
+$("wS").addEventListener("click", () => { wTab="saved"; wallet(); }); $("wU").addEventListener("click", () => { wTab="used"; wallet(); });
+
+function fromHash(){
+  const h = location.hash.slice(1);
+  if (h === "businesses") go("biz",false);
+  else if (VIEWS.includes(h)) go(h,false);
+  else if (DEALS.some(d=>d.id===h)) { go("home",false); openDeal(h); }
+  else if (BIZ.some(b=>b.id===h)) { go("biz",false); openBiz(h); }
+  else go("home",false);
+}
+addEventListener("hashchange", fromHash);
+
+renderAll(); fromHash();
+
+/* ---------- install as an app ---------- */
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+let dismissed = false; try { dismissed = localStorage.getItem("i9perks-install") === "no"; } catch {}
+let deferred = null;
+const showInst = () => { if (!standalone && !dismissed) $("inst").hidden = false; };
+if (ios) { $("instGo").textContent = "Add"; showInst(); }
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; showInst(); });
+addEventListener("appinstalled", () => { $("inst").hidden = true; toast("Family Perks installed"); });
+$("instGo").addEventListener("click", async () => {
+  if (deferred) { deferred.prompt(); const r = await deferred.userChoice; deferred = null; if (r.outcome === "accepted") $("inst").hidden = true; }
+  else $("howto").hidden = false;
+});
+$("instX").addEventListener("click", () => { $("inst").hidden = true; try { localStorage.setItem("i9perks-install","no"); } catch {} });
+$("howtoX").addEventListener("click", () => $("howto").hidden = true);
+$("howto").addEventListener("click", e => { if (e.target === $("howto")) $("howto").hidden = true; });
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>
