@@ -13,6 +13,14 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="i9 Perks">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DCML84H3MD"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+gtag("set", "user_properties", {app_mode: (matchMedia("(display-mode: standalone)").matches || navigator.standalone === true) ? "installed" : "browser"});
+gtag("config", "G-DCML84H3MD");
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -134,7 +142,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stro
     <p>List a deal for thousands of local sports families. It's free, and new partners get a spotlight in our family emails.</p>
     <span class="ownt">Tell your i9 Sports director your offer and we'll add it.</span>
   </div>
-  <p class="sec samp">Sample businesses are shown alongside real offers while the book is being built.</p>
+  <p class="sec samp">Sample businesses are shown alongside real offers while the book is being built. This app uses Google Analytics to count visits and coupon use; it doesn't collect your name or contact info.</p>
   <div class="pwr">Powered by <b>KPMD</b></div>
 </section>
 
@@ -510,6 +518,11 @@ function groups(h){
     return `<span class="${on?"t":""}">${DAYS[g.from]}${g.to!==g.from?"–"+DAYS[g.to]:""}</span><span class="${on?"t":""}">${esc(span(g.v))}</span>`; }).join("");
 }
 
+/* ---------- analytics ---------- */
+let ctx = {};
+function track(name, params){ try { if (window.gtag) gtag("event", name, Object.assign({}, ctx, params||{})); } catch {} }
+const dctx = d => ({deal_id:d.id, deal_name:d.off+" "+d.title, business_name:d.biz, category:d.cat, area:d.town});
+
 /* ---------- distance ---------- */
 let here = null;
 const coord = d => { if (typeof d.lat === "number") return d; const b = BIZ.find(x => x.name === (d.biz||d.name)); return b && typeof b.src.lat === "number" ? b.src : null; };
@@ -526,7 +539,7 @@ function locate(ask){
   if (ask) toast("Finding your location…");
   navigator.geolocation.getCurrentPosition(p => {
     here = {lat:p.coords.latitude, lng:p.coords.longitude};
-    renderAll(); if (ask) toast("Showing distance from you");
+    renderAll(); if (ask) { toast("Showing distance from you"); track("location_on"); }
   }, () => { if (ask) { toast("Turn on location to see distances"); if ($("sort").value === "near") { $("sort").value = "feat"; explore(); } } },
   {enableHighAccuracy:false, timeout:10000, maximumAge:600000});
 }
@@ -617,6 +630,7 @@ function go(v, push=true){
   VIEWS.forEach(x => $("v-"+x).hidden = x !== v);
   document.querySelectorAll(".tab").forEach(b => b.dataset.go===v ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
   if (push) history.replaceState(null,"", v==="home" ? location.pathname+location.search : "#"+(HASH[v]||v));
+  if (push) { ctx = {}; track("view_tab", {tab_name: v==="biz" ? "businesses" : v}); }
   $("main").scrollTop = 0;
 }
 
@@ -661,6 +675,7 @@ function openDeal(id){
   $("dLink").href = https(d.url) ? d.url : "#";
   $("dLink").innerHTML = esc(d.cta || "Visit business") + ico("arrow");
   syncSheet(); tick(); clearInterval(timer); timer = setInterval(tick,1000);
+  ctx = dctx(d); track("view_deal");
   if (!$("dlg").open) $("dlg").showModal();
   $("dlg").scrollTop = 0;
 }
@@ -672,6 +687,7 @@ function openBiz(id){
   $("bInfo").innerHTML = info(b.src, false, true);
   $("bDealsT").textContent = b.deals.length === 1 ? "1 deal for i9 families" : `${b.deals.length} deals for i9 families`;
   $("bDeals").innerHTML = b.deals.map(row).join("");
+  ctx = {business_name:b.name, category:b.cat, area:b.town}; track("view_business");
   if (!$("bdlg").open) $("bdlg").showModal();
   $("bdlg").scrollTop = 0;
 }
@@ -680,13 +696,24 @@ for (const [d,x] of [["dlg","dX"],["bdlg","bX"]]) {
   $(x).addEventListener("click", () => $(d).close());
   $(d).addEventListener("click", e => { if (e.target === $(d)) $(d).close(); });
 }
-$("aSave").addEventListener("click", () => { flip("saved",cur.id); syncSheet(); toast(has("saved",cur.id)?"Saved to wallet":"Removed from wallet"); });
-$("aUsed").addEventListener("click", () => { flip("used",cur.id); syncSheet(); toast(has("used",cur.id)?"Marked as used":"Marked as unused"); });
-$("aShare").addEventListener("click", () => copy(location.href.split("#")[0]+"#"+cur.id, "Deal link copied"));
-$("dCodeBtn").addEventListener("click", () => copy(cur.code, "Code copied"));
+$("aSave").addEventListener("click", () => { flip("saved",cur.id); track(has("saved",cur.id)?"save_deal":"unsave_deal"); syncSheet(); toast(has("saved",cur.id)?"Saved to wallet":"Removed from wallet"); });
+$("aUsed").addEventListener("click", () => { flip("used",cur.id); if (has("used",cur.id)) track("mark_used"); syncSheet(); toast(has("used",cur.id)?"Marked as used":"Marked as unused"); });
+$("aShare").addEventListener("click", () => track("share_deal") || copy(location.href.split("#")[0]+"#"+cur.id, "Deal link copied"));
+$("dCodeBtn").addEventListener("click", () => track("copy_code") || copy(cur.code, "Code copied"));
 
 function toast(m){ const t = $("toast"); t.hidden = true; void t.offsetWidth; t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(()=>t.hidden=true, 1700); }
 async function copy(t,m){ try { await navigator.clipboard.writeText(t); toast(m); } catch { toast("Couldn't copy here"); } }
+
+/* outbound taps: directions, call, website, order, socials, main button */
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[href]"); if (!a || !a.closest("dialog")) return;
+  const h = a.getAttribute("href") || "";
+  const kind = a.id === "dLink" ? "main_button"
+    : /maps\.apple\.com/.test(h) ? "directions_apple" : /google\.com\/maps\/dir/.test(h) ? "directions_google" : /google\.com\/maps\/search/.test(h) ? "address"
+    : /^tel:/.test(h) ? "call" : /instagram\.com/.test(h) ? "instagram" : /facebook\.com/.test(h) ? "facebook" : /tiktok\.com/.test(h) ? "tiktok"
+    : /toasttab|chownow|order/.test(h) ? "order" : "website";
+  track("business_click", {link_type: kind, link_url: h.slice(0,100)});
+}, true);
 
 /* ---------- ripple ---------- */
 document.addEventListener("pointerdown", e => {
@@ -702,17 +729,18 @@ document.addEventListener("click", e => {
   const h = e.target.closest("[data-h]");
   if (h) { flip("saved",h.dataset.h); const on = has("saved",h.dataset.h);
     document.querySelectorAll(`[data-h="${CSS.escape(h.dataset.h)}"]`).forEach(b=>{ b.setAttribute("aria-pressed",on); b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); });
+    const hd = DEALS.find(x=>x.id===h.dataset.h); if (hd) track(on?"save_deal":"unsave_deal", dctx(hd));
     wallet(); toast(on?"Saved to wallet":"Removed from wallet"); return; }
   const o = e.target.closest("[data-o]"); if (o) { openDeal(o.dataset.o); return; }
   const b = e.target.closest("[data-b]"); if (b) { openBiz(b.dataset.b); return; }
   const g = e.target.closest("[data-go]"); if (g) { go(g.dataset.go); return; }
-  const k = e.target.closest("[data-cat]"); if (k) { cat = k.dataset.cat; explore(); go("explore"); return; }
+  const k = e.target.closest("[data-cat]"); if (k) { cat = k.dataset.cat; track("pick_category", {category: cat}); explore(); go("explore"); return; }
   const c = e.target.closest(".chip"); if (c) { cat = c.dataset.c; explore(); }
 });
 $("sDeals").addEventListener("click", () => { cat = "All"; $("sort").value = "feat"; $("town").value = "All areas"; explore(); go("explore"); });
 $("sSave").addEventListener("click", () => { cat = "All"; $("sort").value = "val"; explore(); go("explore"); toast("Sorted by biggest savings"); });
 $("sAreas").addEventListener("click", () => { bMode = "area"; bizList(); go("biz"); });
-$("q").addEventListener("input", explore); $("town").addEventListener("change", explore);
+let qT; $("q").addEventListener("input", () => { explore(); clearTimeout(qT); qT = setTimeout(() => { const v = $("q").value.trim(); if (v.length > 2) track("search", {search_term: v.slice(0,60)}); }, 1200); }); $("town").addEventListener("change", explore);
 $("sort").addEventListener("change", () => { if ($("sort").value === "near" && !here) locate(true); explore(); });
 $("locBtn").addEventListener("click", () => locate(true));
 try { navigator.permissions && navigator.permissions.query({name:"geolocation"}).then(p => { if (p.state === "granted") locate(false); }).catch(()=>{}); } catch {}
@@ -744,7 +772,7 @@ tod(); setInterval(tod, 60000);
 
 /* ---------- refresh ---------- */
 function refresh(){
-  $("refresh").classList.add("spin");
+  $("refresh").classList.add("spin"); track("refresh");
   const done = () => location.reload();
   if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) navigator.serviceWorker.getRegistration().then(r => r ? r.update().catch(()=>{}) : 0).finally(done);
   else done();
@@ -780,8 +808,8 @@ let deferred = null;
 const showInst = () => { if (!standalone && !dismissed) $("inst").hidden = false; };
 if (ios) { $("instGo").textContent = "Add"; showInst(); }
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; showInst(); });
-addEventListener("appinstalled", () => { $("inst").hidden = true; toast("Family Perks installed"); });
-$("instGo").addEventListener("click", async () => {
+addEventListener("appinstalled", () => { track("app_installed"); $("inst").hidden = true; toast("Family Perks installed"); });
+$("instGo").addEventListener("click", async () => { track("install_tap", {platform: ios ? "ios" : "android"});
   if (deferred) { deferred.prompt(); const r = await deferred.userChoice; deferred = null; if (r.outcome === "accepted") $("inst").hidden = true; }
   else $("howto").hidden = false;
 });
