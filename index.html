@@ -66,9 +66,11 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stro
 </style>
 <header class="bar">
   <button class="logo" data-go="home" aria-label="Family Perks home"><span class="mk">i9</span><span><b>Family Perks</b><small>i9 Sports®</small></span></button>
+  <button class="ib rp" id="refresh" aria-label="Refresh deals"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button>
   <button class="ib rp" id="share" aria-label="Copy link to Family Perks"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button>
 </header>
 
+<div class="ptr" id="ptr" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></div>
 <main id="main">
 <!-- ============ HOME ============ -->
 <style>
@@ -103,9 +105,10 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stro
     <button class="ibtn rp" id="instGo">Install</button>
     <button class="ix" id="instX" aria-label="Dismiss"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
-  <div class="hero pass brand">
+  <div class="hero pass brand t-day">
     <span class="ring"></span>
-    <span class="eyebrow glass"><i></i>2027 perks book</span>
+    <span class="eyebrow glass"><i></i><span id="greet">2027 perks book</span></span>
+    <span class="stars" aria-hidden="true"></span>
     <h1>Local deals for i9 families</h1>
     <div class="hstats">
       <button class="st glass rp" id="sDeals"><b id="hCount"></b><span>Deals <svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></button>
@@ -240,6 +243,23 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stro
 .shl{display:flex;align-items:center;gap:12px;margin-top:2px}
 .shl .lg{box-shadow:0 8px 20px -10px rgba(18,27,95,.45)}
 .shl small{margin-top:4px!important}
+</style>
+<style>
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin svg{animation:spin .8s linear infinite}
+.ptr{position:absolute;left:50%;top:calc(64px + env(safe-area-inset-top,0px));width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 16px -6px rgba(18,27,95,.35);display:grid;place-items:center;color:var(--red);z-index:6;opacity:0;transform:translateY(-30px);pointer-events:none}
+.ptr svg.i{width:20px;height:20px}
+.ptr.go svg{animation:spin .8s linear infinite}
+/* time-of-day hero */
+.hero.t-morning{background:radial-gradient(75% 70% at 100% 0%,rgba(255,196,140,.75) 0,transparent 62%),radial-gradient(90% 80% at 0% 100%,rgba(140,215,255,.6) 0,transparent 65%),linear-gradient(150deg,#63b4ff 0%,#3f84f2 50%,#2b56d0 100%)}
+.hero.t-day{background:radial-gradient(70% 70% at 100% 0%,rgba(140,210,255,.45) 0,transparent 60%),radial-gradient(90% 80% at 0% 100%,rgba(74,184,255,.55) 0,transparent 65%),linear-gradient(150deg,#3b7cff 0%,#2552d9 50%,#1b2d98 100%)}
+.hero.t-evening{background:radial-gradient(80% 70% at 100% 0%,rgba(255,120,70,.65) 0,transparent 60%),radial-gradient(70% 60% at 85% 10%,rgba(246,37,23,.35) 0,transparent 60%),radial-gradient(90% 80% at 0% 100%,rgba(74,184,255,.35) 0,transparent 65%),linear-gradient(160deg,#2f56d6 0%,#1f2f9a 55%,#121b5f 100%)}
+.hero.t-night{background:radial-gradient(60% 55% at 90% 5%,rgba(140,200,255,.22) 0,transparent 60%),radial-gradient(90% 80% at 0% 100%,rgba(37,82,217,.45) 0,transparent 65%),linear-gradient(160deg,#1a2577 0%,#101850 55%,#0a1036 100%)}
+.stars{position:absolute!important;inset:0;pointer-events:none;opacity:0;transition:opacity .6s;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 70% 18%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 85% 45%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 55% 60%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 35% 12%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 62% 35%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 12% 70%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 92% 75%,#fff 50%,transparent 51%)}
+.t-night .stars{opacity:.75}
+@keyframes tw{50%{opacity:.4}}
+.t-night .stars{animation:tw 4s ease-in-out infinite}
+.hero{transition:background .6s}
 </style>
 <!-- ============ CARDS ============ -->
 <style>
@@ -677,6 +697,46 @@ function fromHash(){
 addEventListener("hashchange", fromHash);
 
 renderAll(); fromHash();
+
+/* ---------- time of day ---------- */
+function tod(){
+  const h = new Date().getHours();
+  const [k, hi] = h>=5&&h<11 ? ["t-morning","Good morning"] : h>=11&&h<17 ? ["t-day","Good afternoon"] : h>=17&&h<20 ? ["t-evening","Good evening"] : ["t-night","Good evening"];
+  const hero = document.querySelector(".hero");
+  hero.classList.remove("t-morning","t-day","t-evening","t-night"); hero.classList.add(k);
+  $("greet").textContent = hi + " · 2027 perks book";
+}
+tod(); setInterval(tod, 60000);
+
+/* ---------- refresh ---------- */
+function refresh(){
+  $("refresh").classList.add("spin");
+  const done = () => location.reload();
+  if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) navigator.serviceWorker.getRegistration().then(r => r ? r.update().catch(()=>{}) : 0).finally(done);
+  else done();
+}
+$("refresh").addEventListener("click", refresh);
+let hiddenAt = 0;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  if (hiddenAt && Date.now() - hiddenAt > 15*60*1000 && !$("dlg").open && !$("bdlg").open) refresh();
+  else tod();
+});
+/* pull down on Home to refresh */
+{
+  const m = $("main"), p = $("ptr"); let y0 = null, dy = 0;
+  m.addEventListener("touchstart", e => { y0 = (m.scrollTop <= 0 && !$("v-home").hidden) ? e.touches[0].clientY : null; dy = 0; }, {passive:true});
+  m.addEventListener("touchmove", e => {
+    if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0);
+    const k = Math.min(dy, 110); p.style.opacity = Math.min(1, k/70); p.style.transform = `translateY(${k*0.55 - 30}px) rotate(${k*3}deg)`;
+  }, {passive:true});
+  m.addEventListener("touchend", () => {
+    if (y0 === null) return;
+    if (dy > 80) { p.classList.add("go"); p.style.transform = "translateY(20px)"; refresh(); }
+    else { p.style.opacity = 0; p.style.transform = "translateY(-30px)"; }
+    y0 = null;
+  });
+}
 
 /* ---------- install as an app ---------- */
 const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
