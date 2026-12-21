@@ -125,6 +125,12 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stro
   <div class="dots" id="rNewDots"></div>
   <div class="hd2"><h2>Ending soon</h2></div>
   <div class="sec"><div class="list" id="lSoon"></div></div>
+  <div class="own pass brand">
+    <span class="eyebrow glass"><i></i>For local businesses</span>
+    <h3>Own a local business?</h3>
+    <p>List a deal for thousands of local sports families. It's free, and new partners get a spotlight in our family emails.</p>
+    <span class="ownt">Tell your i9 Sports director your offer and we'll add it.</span>
+  </div>
   <p class="sec samp">Sample businesses are shown alongside real offers while the book is being built.</p>
   <div class="pwr">Powered by <b>KPMD</b></div>
 </section>
@@ -192,28 +198,6 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stro
   <div class="sec" id="wList"></div>
 </section>
 
-<!-- ============ PARTNERS ============ -->
-<style>
-.pt{margin:16px 16px 0;border-radius:26px;padding:24px}
-.pt h1{font:600 26px/1.12 var(--hd);letter-spacing:-.8px;margin-top:14px}
-.pt p{margin-top:10px;opacity:.9;max-width:34ch}
-.group{margin:16px 16px 0;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.rw{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:center;padding:16px;border-bottom:1px solid var(--line)}
-.rw:last-child{border-bottom:0}
-.rw i{width:40px;height:40px;border-radius:12px;background:var(--fill);display:grid;place-items:center;color:var(--red)}
-.rw b{display:block;font-weight:600}
-.rw span{color:var(--soft);font-size:14px}
-</style>
-<section id="v-partners" class="view" hidden>
-  <div class="pt pass brand"><span class="eyebrow glass"><i></i>For local businesses</span><h1>Reach thousands of local sports families</h1><p>Listing a deal in Family Perks is free.</p></div>
-  <div class="group">
-    <div class="rw"><i><svg class="i" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3z"/><path d="M14 4v12"/></svg></i><div><b>Featured in the app</b><span>Your offer, hours and links, all season long.</span></div></div>
-    <div class="rw"><i><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><div><b>Promoted by email</b><span>New partners get a spotlight in family emails.</span></div></div>
-    <div class="rw"><i><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><div><b>Easy to join</b><span>Tell your i9 Sports director your offer and we add it.</span></div></div>
-  </div>
-  <p class="sec samp">Offers are provided by each business and may change. One use per family unless noted.</p>
-  <div class="pwr">Powered by <b>KPMD</b></div>
-</section>
 </main>
 
 <style>
@@ -243,6 +227,20 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stro
   </ol>
   <button class="primary rp" id="howtoX">Got it</button>
 </div></div>
+<style>
+.own{margin:26px 16px 0;border-radius:24px;padding:20px}
+.own h3{font:600 21px/1.2 var(--hd);letter-spacing:-.5px;margin-top:12px}
+.own p{margin-top:6px;opacity:.9;font-size:14.5px}
+.ownt{display:block;margin-top:12px;font-weight:600;font-size:13.5px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.16)}
+.lg{flex:none;display:grid;place-items:center;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:12px;width:var(--s,40px);height:var(--s,40px)}
+.lg img{width:100%;height:100%;object-fit:contain;display:block}
+.lg.mono{background:color-mix(in srgb,var(--c) 13%,#fff);border-color:color-mix(in srgb,var(--c) 25%,var(--line));color:var(--c);font:700 calc(var(--s,40px)*.36)/1 var(--hd);letter-spacing:-.5px}
+.lg.full img{object-fit:cover}
+.bl1{display:flex;align-items:center;gap:8px}
+.shl{display:flex;align-items:center;gap:12px;margin-top:2px}
+.shl .lg{box-shadow:0 8px 20px -10px rgba(18,27,95,.45)}
+.shl small{margin-top:4px!important}
+</style>
 <!-- ============ CARDS ============ -->
 <style>
 .card{border-radius:22px;overflow:hidden;position:relative;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px rgba(18,27,95,.04),0 10px 26px -16px rgba(37,82,217,.35);transition:transform .18s ease,box-shadow .2s ease}
@@ -284,7 +282,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stro
 
 <!-- ============ TAB BAR (docked) ============ -->
 <style>
-.tabs{flex:none;z-index:20;background:var(--app);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px -14px rgba(18,27,95,.35)}
+.tabs{flex:none;z-index:20;background:var(--app);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px -14px rgba(18,27,95,.35)}
 .tab{display:grid;justify-items:center;gap:3px;min-height:56px;align-content:center;font-size:11px;font-weight:600;color:var(--soft);position:relative;border-radius:14px}
 .tab .ic{width:54px;height:30px;border-radius:15px;display:grid;place-items:center;transition:background-color .25s,transform .2s}
 .tab[aria-current=page]{color:var(--ink)}
@@ -298,7 +296,6 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stro
   <button class="tab" data-go="explore"><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>Explore</button>
   <button class="tab" data-go="biz"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 9h16l-1.5-5h-13z"/><path d="M4 9v1a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0V9M5 12v8h14v-8M10 20v-5h4v5"/></svg></span>Businesses</button>
   <button class="tab" data-go="wallet"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></svg></span>Wallet</button>
-  <button class="tab" data-go="partners"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg></span>Partners</button>
 </nav>
 
 <!-- ============ SHEETS ============ -->
@@ -358,7 +355,7 @@ a.kr .v{color:#2552d9;font-weight:600}
 @keyframes tin{from{opacity:0;transform:translate(-50%,8px)}}
 </style>
 <dialog id="dlg" aria-labelledby="dT">
-  <div class="sh pass" id="dTop"><div class="grab"></div><button class="x glass rp" id="dX" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="tg glass" id="dCat"></span><small id="dBiz"></small><b id="dOff"></b><h2 id="dT"></h2></div>
+  <div class="sh pass" id="dTop"><div class="grab"></div><button class="x glass rp" id="dX" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="tg glass" id="dCat"></span><div class="shl"><span id="dLogo"></span><small id="dBiz"></small></div><b id="dOff"></b><h2 id="dT"></h2></div>
   <div class="sb">
     <div class="code">
       <div class="live"><span class="pd"></span>Valid i9 family coupon<time id="clock"></time></div>
@@ -375,7 +372,7 @@ a.kr .v{color:#2552d9;font-weight:600}
   </div>
 </dialog>
 <dialog id="bdlg" aria-labelledby="bT">
-  <div class="sh pass" id="bTop"><div class="grab"></div><button class="x glass rp" id="bX" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="tg glass" id="bCat"></span><small id="bTown"></small><b class="bn" id="bT"></b></div>
+  <div class="sh pass" id="bTop"><div class="grab"></div><button class="x glass rp" id="bX" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="tg glass" id="bCat"></span><div class="shl"><span id="bLogo"></span><small id="bTown"></small></div><b class="bn" id="bT"></b></div>
   <div class="sb">
     <div class="bz" id="bInfo"></div>
     <div class="sl" id="bDealsT"></div>
@@ -393,11 +390,12 @@ a.kr .v{color:#2552d9;font-weight:600}
    added / ends: YYYY-MM-DD   feat: featured   week: deal of the week   cta: button text
    address: street address for directions (blank = search business name + town)
    about, phone, order, instagram, facebook, tiktok: business info (optional)
+   logo: image path like "logos/name.png" (blank = initials badge)
    hours: Sun..Sat, 24h "open-close" like "11-22" or "11:30-21", "" = closed */
 const DEALS = [
   {id:"sm-pizza-cafe", biz:"Stone Mountain Pizza Cafe", cat:"Food", off:"$10 OFF", value:10, title:"Your dine-in or carryout order", fine:"$10 off your order. Show this screen to your server or at pickup. One per family per visit. Not valid with other offers.", code:"I9PIZZA10", town:"Stone Mountain", address:"5370 Stone Mountain Hwy, Unit 1030, Stone Mountain, GA 30087", added:"2026-12-20", ends:"2027-06-30", url:"https://www.pizzacafe.com/", feat:true,
    about:"Local family restaurant serving Neapolitan-style pizza, with carryout and a full bar.", phone:"(770) 413-6717", hours:["12-22","11-22","11-22","11-22","11-22","11-22","12-22"], order:"https://order.toasttab.com/online/stonemountainpizzacafe", facebook:"https://www.facebook.com/Pizza-Cafe-34640880336/"},
-  {id:"i9-376-league", biz:"i9 Sports Stone Mountain", cat:"Sports", off:"$20 OFF", value:20, title:"Any league registration", fine:"$20 off one season league registration for flag football, soccer, basketball and more in Stone Mountain, Lithonia and Decatur. Enter the code when you register online. One per child.", code:"I9FAM20", town:"Stone Mountain", added:"2026-12-20", ends:"2027-03-31", url:"https://www.i9sports.com/franchises/stone-mountain-ga/376", cta:"Register now", feat:true, week:true},
+  {id:"i9-376-league", biz:"i9 Sports Stone Mountain", cat:"Sports", off:"$30 OFF", value:30, title:"Any i9 Sports registration", fine:"$30 off any i9 Sports registration, including leagues, camps and clinics, in Stone Mountain, Lithonia and Decatur. Enter the code when you register online. One per child.", code:"I9FAM30", town:"Stone Mountain", added:"2026-12-20", ends:"2027-03-31", url:"https://www.i9sports.com/franchises/stone-mountain-ga/376", cta:"Register now", logo:"logos/i9-sports.png", feat:true, week:true},
   {id:"slice-pizza", biz:"Slice & Dice Pizza Co.", cat:"Food", off:"20% OFF", value:8, title:"Family pizza night", fine:"20% off any large pizza. Dine-in or carryout. Not valid with other offers.", code:"I9PIZZA", town:"Peachtree City", added:"2026-12-01", ends:"2027-06-30", url:"https://example.com", feat:true},
   {id:"scoops", biz:"Scoops Ice Cream Bar", cat:"Food", off:"BOGO", value:5, title:"Post-game cones", fine:"Buy one cone, get one free on game days. Wear your i9 jersey.", code:"I9SCOOP", town:"Fayetteville", added:"2026-11-15", ends:"2027-01-15", url:"https://example.com"},
   {id:"burger-barn", biz:"Backyard Burger Barn", cat:"Food", off:"FREE", value:7, title:"Kids eat free Tuesdays", fine:"One free kids meal with each adult entrée, Tuesdays only.", code:"I9BURGER", town:"Newnan", added:"2026-10-01", ends:"2027-12-31", url:"https://example.com"},
@@ -482,6 +480,13 @@ function groups(h){
     return `<span class="${on?"t":""}">${DAYS[g.from]}${g.to!==g.from?"–"+DAYS[g.to]:""}</span><span class="${on?"t":""}">${esc(span(g.v))}</span>`; }).join("");
 }
 
+/* ---------- logos ---------- */
+const okSrc = u => typeof u === "string" && (/^https:\/\//.test(u) || /^logos\/[\w.-]+$/.test(u));
+const initials = n => n.replace(/&/g," ").split(/\s+/).filter(w=>w && !/^(the|of|and|co\.?)$/i.test(w)).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+const logo = (d, size=40, c) => { const color = c || COLORS[d.cat] || "#f62517", name = d.biz || d.name;
+  return okSrc(d.logo) ? `<span class="lg${/i9-sports/.test(d.logo)?" full":""}" style="--s:${size}px;--c:${color}"><img src="${esc(d.logo)}" alt="${esc(name)} logo" loading="lazy"></span>`
+    : `<span class="lg mono" style="--s:${size}px;--c:${color}" aria-hidden="true">${esc(initials(name))}</span>`; };
+
 /* ---------- pieces ---------- */
 const hb = d => `<button class="hb glass" data-h="${esc(d.id)}" aria-pressed="${has("saved",d.id)}" aria-label="Save ${esc(d.biz)} deal"><svg viewBox="0 0 24 24">${ICONS.heart}</svg></button>`;
 const meta = d => { const l = left(d); return `<div class="mt"><span>${esc(d.town)}</span><span class="dot"></span>${l<=30?`<span class="warn">${l===0?"Ends today":l+" days left"}</span>`:`<span>Ends ${esc(fmt(d.ends))}</span>`}</div>`; };
@@ -489,11 +494,11 @@ const card = (d,wide) => `<div class="card${wide?" wide":""}${has("used",d.id)?"
   ${hb(d)}
   <button class="rp" data-o="${esc(d.id)}" aria-label="${esc(d.off+", "+d.title+", "+d.biz)}">
     <div class="cv pass"><div class="ctop"><span class="tg glass"><span class="d"></span>${esc(d.cat)}</span>${d.feat?'<span class="tg glass">Featured</span>':''}${isNew(d)?'<span class="tg glass">New</span>':''}${has("used",d.id)?'<span class="tg glass">Used</span>':''}</div><b>${esc(d.off)}</b></div>
-    <div class="cbd"><small>${esc(d.biz)}</small><h3>${esc(d.title)}</h3>${meta(d)}</div>
+    <div class="cbd"><div class="bl1">${logo(d,26)}<small>${esc(d.biz)}</small></div><h3>${esc(d.title)}</h3>${meta(d)}</div>
   </button></div>`;
-const row = d => `<button class="row rp" data-o="${esc(d.id)}" style="--c:${col(d)}"><span class="tile pass">${ico(d.cat)}</span><span><b>${esc(d.title)}</b><span>${esc(d.biz)} · ${left(d)} days left</span></span><span class="val">${esc(d.off)}</span></button>`;
+const row = d => `<button class="row rp" data-o="${esc(d.id)}" style="--c:${col(d)}">${logo(d,48)}<span><b>${esc(d.title)}</b><span>${esc(d.biz)} · ${left(d)} days left</span></span><span class="val">${esc(d.off)}</span></button>`;
 const empty = (t,s) => `<div class="empty"><div class="ei">${ico("heart")}</div><b>${t}</b>${s}</div>`;
-const brow = b => `<button class="brow rp" data-b="${esc(b.id)}" style="--c:${COLORS[b.cat]||"#f62517"}"><span class="tile pass">${ico(b.cat)}</span><span><b>${esc(b.name)}</b><span class="s">${esc(b.cat)} · ${esc(b.town)}</span></span><span class="r">${pill(b.src)}<span>${b.deals.length} ${b.deals.length===1?"deal":"deals"} ›</span></span></button>`;
+const brow = b => `<button class="brow rp" data-b="${esc(b.id)}" style="--c:${COLORS[b.cat]||"#f62517"}">${logo(b.src,48)}<span><b>${esc(b.name)}</b><span class="s">${esc(b.cat)} · ${esc(b.town)}</span></span><span class="r">${pill(b.src)}<span>${b.deals.length} ${b.deals.length===1?"deal":"deals"} ›</span></span></button>`;
 
 /* ---------- home ---------- */
 function home(){
@@ -553,7 +558,7 @@ function wallet(){
 function renderAll(){ home(); explore(); bizList(); wallet(); }
 
 /* ---------- navigation ---------- */
-const VIEWS = ["home","explore","biz","wallet","partners"];
+const VIEWS = ["home","explore","biz","wallet"];
 const HASH = {biz:"businesses"};
 function go(v, push=true){
   if (!VIEWS.includes(v)) v = "home";
@@ -598,7 +603,7 @@ function openDeal(id){
   const b = BIZ.find(x=>x.name===d.biz), src = {...(b ? b.src : {}), ...d};
   $("dTop").style.setProperty("--c", col(d));
   $("dCat").innerHTML = `<span class="d"></span>${esc(d.cat)}`;
-  $("dBiz").textContent = d.biz; $("dOff").textContent = d.off; $("dT").textContent = d.title;
+  $("dLogo").innerHTML = logo(src,44); $("dBiz").textContent = d.biz; $("dOff").textContent = d.off; $("dT").textContent = d.title;
   $("dCode").textContent = d.code; $("dFine").textContent = d.fine;
   $("dInfo").innerHTML = info(src, true);
   $("dLink").href = https(d.url) ? d.url : "#";
@@ -611,7 +616,7 @@ function openBiz(id){
   const b = BIZ.find(x=>x.id===id); if (!b) return;
   $("bTop").style.setProperty("--c", COLORS[b.cat]||"#f62517");
   $("bCat").innerHTML = `<span class="d"></span>${esc(b.cat)}`;
-  $("bTown").textContent = b.town; $("bT").textContent = b.name;
+  $("bLogo").innerHTML = logo(b.src,56); $("bTown").textContent = b.town; $("bT").textContent = b.name;
   $("bInfo").innerHTML = info(b.src, false, true);
   $("bDealsT").textContent = b.deals.length === 1 ? "1 deal for i9 families" : `${b.deals.length} deals for i9 families`;
   $("bDeals").innerHTML = b.deals.map(row).join("");
