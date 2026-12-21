@@ -204,7 +204,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stro
 <!-- ============ WALLET ============ -->
 <section id="v-wallet" class="view" hidden>
   <h1 class="ptitle">Wallet</h1>
-  <div class="seg" role="group" aria-label="Wallet view"><button id="wS" aria-pressed="true">Saved</button><button id="wU" aria-pressed="false">Used</button></div>
+  <div class="seg" role="group" aria-label="Wallet view"><button id="wS" aria-pressed="true">Saved</button><button id="wU" aria-pressed="false">Redeemed</button></div>
   <div class="count" id="wCount"></div>
   <div class="sec" id="wList"></div>
 </section>
@@ -359,7 +359,26 @@ dialog::backdrop{background:rgba(18,27,95,.35);backdrop-filter:blur(4px)}
 .cbox small{display:block;color:var(--soft);font-size:12px;font-weight:500}
 .cbox strong{display:block;font:600 30px/1.2 var(--hd);letter-spacing:4px;margin-top:4px}
 .fine{color:var(--soft);font-size:13.5px}
-.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.acts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.slide{position:relative;height:60px;border-radius:18px;background:linear-gradient(90deg,#2552d9,#3b7cff);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.slt{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:600 15.5px var(--hd);letter-spacing:.2px;padding-left:44px;background:linear-gradient(90deg,rgba(255,255,255,.55),#fff,rgba(255,255,255,.55));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 2.4s linear infinite}
+@keyframes shine{from{background-position:200% 0}to{background-position:0 0}}
+.fillr{position:absolute;left:0;top:0;bottom:0;width:0;background:#14b85a}
+.knob{position:absolute;left:5px;top:5px;width:50px;height:50px;border-radius:14px;background:#fff;color:#2552d9;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.2);cursor:grab;touch-action:none}
+.knob:active{cursor:grabbing}
+.slide.snap .knob,.slide.snap .fillr{transition:transform .25s ease,width .25s ease}
+.rhint{text-align:center;color:var(--soft);font-size:12.5px;margin-top:2px}
+.done{display:grid;justify-items:center;gap:4px;text-align:center;padding:16px 12px;border-radius:16px;background:light-dark(#e9f8ef,#0b2518);color:#0a7a40}
+.done[hidden]{display:none}
+.done.blk{background:var(--fill);color:var(--ink)}
+.done .ck{width:52px;height:52px;border-radius:50%;background:#14b85a;color:#fff;display:grid;place-items:center;margin-bottom:6px;animation:popin .4s cubic-bezier(.2,1.4,.4,1)}
+.done.blk .ck{background:var(--soft)}
+.done .ck svg.i{width:28px;height:28px;stroke-width:2.6}
+@keyframes popin{from{transform:scale(.3);opacity:0}}
+.done b{font:700 20px var(--hd)}
+.done span{font-size:13.5px}
+.done .rid strong{font:700 15px var(--hd);letter-spacing:2px;margin-left:4px}
+.done .nx{color:var(--soft)}
 .act{display:grid;justify-items:center;gap:5px;padding:12px 4px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:12.5px;font-weight:600}
 .act svg.i{width:20px;height:20px}
 .act[aria-pressed=true]{color:var(--red);border-color:color-mix(in srgb,var(--red) 35%,var(--line));background:color-mix(in srgb,var(--red) 6%,var(--card))}
@@ -398,10 +417,20 @@ a.kr .v{color:#2552d9;font-weight:600}
       <div class="live"><span class="pd"></span>Valid i9 family coupon<time id="clock"></time></div>
       <button class="cbox rp" id="dCodeBtn" aria-label="Copy code"><small>Show this code at checkout · tap to copy</small><strong id="dCode"></strong></button>
       <p class="fine" id="dFine"></p>
+      <div id="rdm">
+        <div class="slide" id="slide"><span class="fillr" id="fillr"></span><span class="slt">Slide to redeem</span><button class="knob" id="knob" aria-label="Redeem this deal now"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        <p class="rhint">Slide at checkout while staff watches.</p>
+      </div>
+      <div class="done" id="done" hidden>
+        <div class="ck"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <b id="doneT">Redeemed</b>
+        <span id="doneAt"></span>
+        <span class="rid" id="doneIdRow">Confirmation <strong id="doneId"></strong></span>
+        <span class="nx" id="doneNext"></span>
+      </div>
     </div>
     <div class="acts">
       <button class="act rp" id="aSave" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.3 5 6.8 5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.5 0 5.6 3.6 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg><span>Save</span></button>
-      <button class="act rp" id="aUsed" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Mark used</span></button>
       <button class="act rp" id="aShare"><svg class="i" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span>Copy link</span></button>
     </div>
     <div class="bz" id="dInfo"></div>
@@ -428,12 +457,13 @@ a.kr .v{color:#2552d9;font-weight:600}
    address: street address for directions (blank = search business name + town)
    about, phone, order, instagram, facebook, tiktok: business info (optional)
    lat, lng: map location for "distance from you" (blank = no distance)
+   every: how often one phone can redeem it: "once", "day", "week", "month" (default) or "none" (no limit)
    logo: image path like "logos/name.png" (blank = initials badge)
    hours: Sun..Sat, 24h "open-close" like "11-22" or "11:30-21", "" = closed */
 const DEALS = [
-  {id:"sm-pizza-cafe", biz:"Stone Mountain Pizza Cafe", cat:"Food", off:"$10 OFF", value:10, title:"Your dine-in or carryout order", fine:"$10 off your order. Show this screen to your server or at pickup. One per family per visit. Not valid with other offers.", code:"I9PIZZA10", town:"Stone Mountain", lat:33.821989, lng:-84.116201, address:"5370 Stone Mountain Hwy, Unit 1030, Stone Mountain, GA 30087", added:"2026-12-20", ends:"2027-06-30", url:"https://www.pizzacafe.com/", feat:true,
+  {id:"sm-pizza-cafe", biz:"Stone Mountain Pizza Cafe", cat:"Food", off:"$10 OFF", value:10, title:"Your dine-in or carryout order", fine:"$10 off your order. Show this screen to your server or at pickup. One per family per visit. Not valid with other offers.", code:"I9PIZZA10", every:"day", town:"Stone Mountain", lat:33.821989, lng:-84.116201, address:"5370 Stone Mountain Hwy, Unit 1030, Stone Mountain, GA 30087", added:"2026-12-20", ends:"2027-06-30", url:"https://www.pizzacafe.com/", feat:true,
    about:"Local family restaurant serving Neapolitan-style pizza, with carryout and a full bar.", phone:"(770) 413-6717", hours:["12-22","11-22","11-22","11-22","11-22","11-22","12-22"], order:"https://order.toasttab.com/online/stonemountainpizzacafe", facebook:"https://www.facebook.com/Pizza-Cafe-34640880336/"},
-  {id:"i9-376-league", biz:"i9 Sports Stone Mountain", cat:"Sports", off:"$30 OFF", value:30, title:"Any i9 Sports registration", fine:"$30 off any i9 Sports registration, including leagues, camps and clinics, in Stone Mountain, Lithonia and Decatur. Enter the code when you register online. One per child.", code:"I9FAM30", town:"Stone Mountain", added:"2026-12-20", ends:"2027-03-31", url:"https://www.i9sports.com/franchises/stone-mountain-ga/376", cta:"Register now", logo:"logos/i9-sports.png", feat:true, week:true},
+  {id:"i9-376-league", biz:"i9 Sports Stone Mountain", cat:"Sports", off:"$30 OFF", value:30, title:"Any i9 Sports registration", fine:"$30 off any i9 Sports registration, including leagues, camps and clinics, in Stone Mountain, Lithonia and Decatur. Enter the code when you register online. One per child.", code:"I9FAM30", town:"Stone Mountain", added:"2026-12-20", ends:"2027-03-31", url:"https://www.i9sports.com/franchises/stone-mountain-ga/376", cta:"Register now", every:"none", logo:"logos/i9-sports.png", feat:true, week:true},
   {id:"slice-pizza", biz:"Slice & Dice Pizza Co.", cat:"Food", off:"20% OFF", value:8, title:"Family pizza night", fine:"20% off any large pizza. Dine-in or carryout. Not valid with other offers.", code:"I9PIZZA", town:"Peachtree City", lat:33.3968, lng:-84.5958, added:"2026-12-01", ends:"2027-06-30", url:"https://example.com", feat:true},
   {id:"scoops", biz:"Scoops Ice Cream Bar", cat:"Food", off:"BOGO", value:5, title:"Post-game cones", fine:"Buy one cone, get one free on game days. Wear your i9 jersey.", code:"I9SCOOP", town:"Fayetteville", lat:33.4487, lng:-84.4549, added:"2026-11-15", ends:"2027-01-15", url:"https://example.com"},
   {id:"burger-barn", biz:"Backyard Burger Barn", cat:"Food", off:"FREE", value:7, title:"Kids eat free Tuesdays", fine:"One free kids meal with each adult entrée, Tuesdays only.", code:"I9BURGER", town:"Newnan", lat:33.3807, lng:-84.7997, added:"2026-10-01", ends:"2027-12-31", url:"https://example.com"},
@@ -557,7 +587,7 @@ const meta = d => { const l = left(d); return `<div class="mt">${miTag(d)}<span>
 const card = (d,wide) => `<div class="card${wide?" wide":""}${has("used",d.id)?" used":""}" style="--c:${col(d)}">
   ${hb(d)}
   <button class="rp" data-o="${esc(d.id)}" aria-label="${esc(d.off+", "+d.title+", "+d.biz)}">
-    <div class="cv pass"><div class="ctop"><span class="tg glass"><span class="d"></span>${esc(d.cat)}</span>${d.feat?'<span class="tg glass">Featured</span>':''}${isNew(d)?'<span class="tg glass">New</span>':''}${has("used",d.id)?'<span class="tg glass">Used</span>':''}</div><b>${esc(d.off)}</b></div>
+    <div class="cv pass"><div class="ctop"><span class="tg glass"><span class="d"></span>${esc(d.cat)}</span>${d.feat?'<span class="tg glass">Featured</span>':''}${isNew(d)?'<span class="tg glass">New</span>':''}${has("used",d.id)?'<span class="tg glass">Redeemed</span>':''}</div><b>${esc(d.off)}</b></div>
     <div class="cbd"><div class="bl1">${logo(d,26)}<small>${esc(d.biz)}</small></div><h3>${esc(d.title)}</h3>${meta(d)}</div>
   </button></div>`;
 const row = d => `<button class="row rp" data-o="${esc(d.id)}" style="--c:${col(d)}">${logo(d,48)}<span><b>${esc(d.title)}</b><span>${esc(d.biz)}${miTxt(d)?" · "+miTxt(d):""} · ${left(d)} days left</span></span><span class="val">${esc(d.off)}</span></button>`;
@@ -617,8 +647,8 @@ function bizList(){
 function wallet(){
   const l = live.filter(d => has(wTab,d.id));
   $("wS").setAttribute("aria-pressed", wTab==="saved"); $("wU").setAttribute("aria-pressed", wTab==="used");
-  $("wCount").textContent = l.length ? `${l.length} ${wTab} on this phone` : "";
-  $("wList").innerHTML = l.length ? `<div class="list">${l.map(row).join("")}</div>` : wTab==="saved" ? empty("No saved deals yet","Tap the heart on any deal to keep it here.") : empty("Nothing used yet","Deals you mark as used show up here.");
+  $("wCount").textContent = l.length ? `${l.length} ${wTab==="used"?"redeemed":"saved"} on this phone` : "";
+  $("wList").innerHTML = l.length ? `<div class="list">${l.map(row).join("")}</div>` : wTab==="saved" ? empty("No saved deals yet","Tap the heart on any deal to keep it here.") : empty("Nothing redeemed yet","Deals you redeem at checkout show up here.");
 }
 function renderAll(){ home(); explore(); bizList(); wallet(); }
 
@@ -657,11 +687,60 @@ function info(d, withValid, noName){
     ${links.length?`<div class="lnk" style="--n:${Math.min(links.length,4)}">${links.map(([h,k,l])=>`<a class="rp" href="${esc(h)}">${ico(k)}${l}</a>`).join("")}</div>`:'<div style="height:16px"></div>'}`;
 }
 
+/* ---------- redeem ---------- */
+st.red = st.red || {};
+const DAY = 864e5;
+const lastRed = d => (st.red[d.id] || []).slice(-1)[0];
+function nextOk(d){ // null = can redeem now; otherwise a Date or Infinity
+  const r = lastRed(d); if (!r) return null;
+  const every = d.every || "month";
+  if (every === "none") return null;
+  if (every === "once") return Infinity;
+  let n;
+  if (every === "day") { const x = new Date(r.t); n = new Date(x.getFullYear(), x.getMonth(), x.getDate()+1).getTime(); }
+  else n = r.t + (every === "week" ? 7 : 30) * DAY;
+  return n > Date.now() ? n : null;
+}
+const when = t => new Date(t).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+function syncRedeem(){
+  const d = cur, r = lastRed(d), n = nextOk(d), recent = r && Date.now() - r.t < 30*60*1000;
+  const showDone = recent || n !== null;
+  $("rdm").hidden = showDone; $("done").hidden = !showDone;
+  resetSlide();
+  if (!showDone) return;
+  $("done").classList.toggle("blk", !recent);
+  $("doneT").textContent = recent ? "Redeemed" : "Already redeemed";
+  $("doneAt").textContent = `${when(r.t)} · ${d.biz}`;
+  $("doneId").textContent = r.c;
+  $("doneNext").textContent = n === Infinity ? "One-time deal" : n ? `Available again ${new Date(n).toLocaleDateString("en-US",{month:"short",day:"numeric"})}` : (d.every === "none" ? "Can be used again anytime" : "");
+  if (recent && n === null) { $("rdm").hidden = false; $("rdm").querySelector(".slt").textContent = "Slide to redeem again"; }
+}
+function redeem(){
+  const d = cur, c = Math.random().toString(36).slice(2,8).toUpperCase();
+  (st.red[d.id] ||= []).push({t: Date.now(), c});
+  if (!has("used", d.id)) st.used.push(d.id);
+  save();
+  track("redeem_deal", {confirmation: c});
+  try { navigator.vibrate && navigator.vibrate([20,40,30]); } catch {}
+  syncRedeem(); toast("Deal redeemed");
+}
+function resetSlide(){
+  const sl = $("slide"); sl.classList.add("snap"); $("knob").style.transform = ""; $("fillr").style.width = "0";
+  sl.querySelector(".slt").textContent = "Slide to redeem";
+}
+{
+  const sl = $("slide"), kb = $("knob"); let x0 = null, x = 0, max = 0;
+  kb.addEventListener("pointerdown", e => { x0 = e.clientX; max = sl.clientWidth - kb.offsetWidth - 10; sl.classList.remove("snap"); kb.setPointerCapture(e.pointerId); });
+  kb.addEventListener("pointermove", e => { if (x0 === null) return; x = Math.max(0, Math.min(max, e.clientX - x0)); kb.style.transform = `translateX(${x}px)`; $("fillr").style.width = (x + 30) + "px"; });
+  const end = () => { if (x0 === null) return; x0 = null; if (x >= max*0.88) { kb.style.transform = `translateX(${max}px)`; $("fillr").style.width = "100%"; setTimeout(redeem, 180); } else resetSlide(); x = 0; };
+  kb.addEventListener("pointerup", end); kb.addEventListener("pointercancel", end);
+  kb.addEventListener("click", e => { if (e.detail === 0) redeem(); }); // keyboard: Enter/Space
+}
+
 /* ---------- deal sheet ---------- */
 const tick = () => $("clock").textContent = new Date().toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit",second:"2-digit"});
 function syncSheet(){
   $("aSave").setAttribute("aria-pressed", has("saved",cur.id)); $("aSave").querySelector("span").textContent = has("saved",cur.id) ? "Saved" : "Save";
-  $("aUsed").setAttribute("aria-pressed", has("used",cur.id)); $("aUsed").querySelector("span").textContent = has("used",cur.id) ? "Used" : "Mark used";
 }
 function openDeal(id){
   const d = DEALS.find(x=>x.id===id); if (!d) return; cur = d;
@@ -674,7 +753,7 @@ function openDeal(id){
   $("dInfo").innerHTML = info(src, true);
   $("dLink").href = https(d.url) ? d.url : "#";
   $("dLink").innerHTML = esc(d.cta || "Visit business") + ico("arrow");
-  syncSheet(); tick(); clearInterval(timer); timer = setInterval(tick,1000);
+  syncSheet(); syncRedeem(); tick(); clearInterval(timer); timer = setInterval(tick,1000);
   ctx = dctx(d); track("view_deal");
   if (!$("dlg").open) $("dlg").showModal();
   $("dlg").scrollTop = 0;
@@ -697,7 +776,6 @@ for (const [d,x] of [["dlg","dX"],["bdlg","bX"]]) {
   $(d).addEventListener("click", e => { if (e.target === $(d)) $(d).close(); });
 }
 $("aSave").addEventListener("click", () => { flip("saved",cur.id); track(has("saved",cur.id)?"save_deal":"unsave_deal"); syncSheet(); toast(has("saved",cur.id)?"Saved to wallet":"Removed from wallet"); });
-$("aUsed").addEventListener("click", () => { flip("used",cur.id); if (has("used",cur.id)) track("mark_used"); syncSheet(); toast(has("used",cur.id)?"Marked as used":"Marked as unused"); });
 $("aShare").addEventListener("click", () => track("share_deal") || copy(location.href.split("#")[0]+"#"+cur.id, "Deal link copied"));
 $("dCodeBtn").addEventListener("click", () => track("copy_code") || copy(cur.code, "Code copied"));
 
